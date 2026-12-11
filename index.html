@@ -51,7 +51,7 @@ main,.primary-dock{--side:26px}
 #state-label{font-size:.78rem}
 .reset-view{min-height:32px;padding:.2rem .45rem;font-size:.79rem;color:var(--accent)}
 .carousel{--drag:0px;--peek:0px;overflow:hidden;position:relative}
-.carousel.has-next{--peek:14px}
+.carousel.has-peek{--peek:14px}
 .card,.peek{border:1px solid var(--line);border-radius:18px;background:var(--white)}
 .card{
   position:relative;z-index:1;margin-right:var(--peek);overflow:hidden;cursor:pointer;
@@ -114,7 +114,7 @@ main,.primary-dock{--side:26px}
     --card-height:max(260px,calc(100svh - 165px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
     margin-inline:calc(0px - var(--side));padding-inline:var(--side)
   }
-  .carousel.has-next{--peek:0px}
+  .carousel.has-peek{--peek:0px}
   .card,.peek{min-height:var(--card-height,430px);border-radius:19px;border-color:#e6ece7}
   .peek{left:calc(100% - var(--side) + 8px);width:calc(100% - 2 * var(--side))}
   .flip-card{min-height:var(--card-height,430px);padding:22px 20px}
@@ -326,9 +326,9 @@ function render() {
   renderStats();
   if (!card) { save(); return; }
   const hasNext = list.length > 1;
-  get('carousel').classList.toggle('has-next',hasNext);
+  get('carousel').classList.toggle('has-peek',hasNext);
   get('peek').hidden = !hasNext;
-  get('peek').textContent = hasNext ? list[(index+1)%list.length].question : '';
+  get('peek').textContent = hasNext ? list[(index-1+list.length)%list.length].question : '';
   get('study-action').textContent = back ? (hasNext ? '下一张' : '收起答案') : '显示答案';
   active().current = card.id;
   get('meta').textContent = `${card.id} · ${card.chapter}`;
@@ -387,8 +387,8 @@ function trackSwipe(id, point, event) {
   const x = Math.abs(point.clientX-swipeStart.x);
   const y = Math.abs(point.clientY-swipeStart.y);
   if (!swipeStart.axis) {
-    if (x >= 12 && x > y*1.25) swipeStart.axis = 'x';
-    else if (y >= 12 && y > x*1.15) swipeStart.axis = 'y';
+    if (x >= 8 && x > y*1.12) swipeStart.axis = 'x';
+    else if (y >= 8 && y > x*1.15) swipeStart.axis = 'y';
   }
   if (swipeStart.axis !== 'x') return;
   if (event.cancelable) event.preventDefault();
@@ -406,10 +406,10 @@ function endSwipe(id, point, event) {
   resetDrag();
   const dx = point.clientX-x;
   const dy = point.clientY-y;
-  if (axis === 'y' || Math.abs(dx) < 36 || Math.abs(dx) < Math.abs(dy)*1.25) return;
+  if (axis === 'y' || Math.abs(dx) < 22 || Math.abs(dx) < Math.abs(dy)*1.12) return;
   if (event.cancelable) event.preventDefault();
   skipSwipeClickUntil = Date.now() + 450;
-  if (dx < 0) move(1);
+  if (dx < 0) move(-1);
   else flipCard();
 }
 function mark(id) {
