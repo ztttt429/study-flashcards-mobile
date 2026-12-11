@@ -10,7 +10,8 @@
 .card{cursor:pointer;scroll-margin-top:12px}
 .card,.flip-card{touch-action:pan-y;touch-action:pan-y pinch-zoom}
 .actions button,.switch button{touch-action:manipulation}
-@media(any-pointer:coarse){.hint::after{content:" · 左右滑动切卡";color:var(--muted)}}
+.reset-view{min-height:0;padding:.17rem .45rem;font-size:.78rem;color:var(--accent)}
+@media(any-pointer:coarse){.swipe-ready .hint::after{content:" · 左滑下一张";color:var(--muted)}}
 .card-details{cursor:default}
 @media(max-width:600px){
   main{padding:max(14px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) calc(94px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
@@ -41,7 +42,7 @@
       <label>顺序<select id="order"><option value="ordered">按章节</option><option value="random">随机</option></select></label>
     </div></div>
   </section>
-  <div class="toolbar"><div><span id="count" role="status"></span><span id="state-label"></span></div><span id="mastery"></span></div>
+  <div class="toolbar"><div><span id="count" role="status"></span><span id="state-label"></span></div><button class="reset-view" id="reset-view" type="button" hidden>查看全部卡片</button><span id="mastery"></span></div>
   <article id="card" class="card front">
     <button class="flip-card" id="flip" type="button" aria-expanded="false" aria-controls="answer">
       <span class="meta" id="meta"></span><span class="prompt" id="question"></span>
@@ -93,6 +94,7 @@ try {
 } catch { get('storage-warning').hidden = false; }
 let list = [], index = 0, back = false;
 let swipeStart = null, skipSwipeClickUntil = 0;
+const hasTouchEvents = 'ontouchstart' in window;
 const active = () => state.decks[state.active];
 const current = () => list[index];
 const marks = card => active().progress[card.id] || {};
@@ -217,12 +219,14 @@ function render() {
   get('card').hidden = get('actions').hidden = !card;
   get('empty').hidden = !!card;
   get('state-label').textContent = active().preferences.scope === 'pending' ? '暂停背诵' : '';
+  const {search, chapter, category, scope} = active().preferences;
+  get('reset-view').hidden = list.length > 1 || !(search || chapter || category || scope !== 'verified');
   renderStats();
   if (!card) { save(); return; }
   active().current = card.id;
   get('meta').textContent = `${card.id} · ${card.chapter}`;
   get('question').textContent = card.question;
-  get('card').className = `card ${back ? 'back' : 'front'}`;
+  get('card').className = `card ${back ? 'back' : 'front'}${list.length > 1 ? ' swipe-ready' : ''}`;
   get('flip').setAttribute('aria-expanded', back);
   get('answer').hidden = get('card-details').hidden = !back;
   get('hint').textContent = back ? '点击返回问题' : '点击翻面';
@@ -250,25 +254,42 @@ function keepCardVisible() {
   const card = get('card');
   if (!card.hidden && card.getBoundingClientRect().top < 0) card.scrollIntoView({block:'start'});
 }
+function flipCard() {
+  back = !back;
+  render();
+  if (!back) keepCardVisible();
+}
 function move(step) {
   if (list.length < 2) return;
   index = (index+step+list.length)%list.length;
   resetFace();
   keepCardVisible();
 }
-function startSwipe(event) {
+function startSwipe(id, point, target) {
   skipSwipeClickUntil = 0;
-  if (event.pointerType === 'mouse' || event.target.closest('details')) return;
-  swipeStart = event.isPrimary ? {id:event.pointerId, x:event.clientX, y:event.clientY} : null;
+  swipeStart = target.closest('details') ? null : {id,x:point.clientX,y:point.clientY,axis:''};
 }
-function endSwipe(event) {
-  if (!swipeStart || swipeStart.id !== event.pointerId) return;
-  const dx = event.clientX - swipeStart.x;
-  const dy = event.clientY - swipeStart.y;
+function trackSwipe(id, point, event) {
+  if (!swipeStart || swipeStart.id !== id) return;
+  const x = Math.abs(point.clientX-swipeStart.x);
+  const y = Math.abs(point.clientY-swipeStart.y);
+  if (!swipeStart.axis) {
+    if (x >= 12 && x > y*1.25) swipeStart.axis = 'x';
+    else if (y >= 12 && y > x*1.15) swipeStart.axis = 'y';
+  }
+  if (swipeStart.axis === 'x' && event.cancelable) event.preventDefault();
+}
+function endSwipe(id, point, event) {
+  if (!swipeStart || swipeStart.id !== id) return;
+  const {x,y,axis} = swipeStart;
   swipeStart = null;
-  if (Math.abs(dx) < 54 || Math.abs(dx) < Math.abs(dy)*1.4) return;
+  const dx = point.clientX-x;
+  const dy = point.clientY-y;
+  if (axis === 'y' || Math.abs(dx) < 36 || Math.abs(dx) < Math.abs(dy)*1.25) return;
+  if (event.cancelable) event.preventDefault();
   skipSwipeClickUntil = Date.now() + 450;
-  move(dx < 0 ? 1 : -1);
+  if (dx < 0) move(1);
+  else flipCard();
 }
 function mark(id) {
   const card = current();
@@ -314,21 +335,49 @@ for (const id of fields) get(id).addEventListener(id === 'search' ? 'input' : 'c
 get('filter').addEventListener('toggle', () => { get('filters').hidden = !get('filter').open; });
 get('stats').addEventListener('toggle', renderStats);
 const cardSurface = get('card');
-cardSurface.addEventListener('pointerdown', startSwipe);
-cardSurface.addEventListener('pointerup', endSwipe);
-cardSurface.addEventListener('pointercancel', () => { swipeStart = null; });
+cardSurface.addEventListener('touchstart', event => {
+  if (event.touches.length !== 1) { swipeStart = null; return; }
+  const finger = event.touches[0];
+  startSwipe(finger.identifier,finger,event.target);
+}, {passive:true});
+cardSurface.addEventListener('touchmove', event => {
+  if (event.touches.length !== 1) { swipeStart = null; return; }
+  const finger = event.touches[0];
+  trackSwipe(finger.identifier,finger,event);
+}, {passive:false});
+cardSurface.addEventListener('touchend', event => {
+  const finger = Array.from(event.changedTouches).find(touch => touch.identifier === swipeStart?.id);
+  if (finger) endSwipe(finger.identifier,finger,event);
+}, {passive:false});
+cardSurface.addEventListener('touchcancel', () => { swipeStart = null; });
+const usePointer = event => event.pointerType !== 'touch' || !hasTouchEvents;
+cardSurface.addEventListener('pointerdown', event => {
+  if (usePointer(event) && event.isPrimary && event.button === 0) startSwipe(event.pointerId,event,event.target);
+});
+document.addEventListener('pointermove', event => {
+  if (usePointer(event)) trackSwipe(event.pointerId,event,event);
+});
+document.addEventListener('pointerup', event => {
+  if (usePointer(event)) endSwipe(event.pointerId,event,event);
+});
+document.addEventListener('pointercancel', event => {
+  if (usePointer(event) && swipeStart?.id === event.pointerId) swipeStart = null;
+});
 cardSurface.addEventListener('click', event => {
   if (event.target.closest('details')) return;
   if (event.detail && Date.now() < skipSwipeClickUntil) {
     skipSwipeClickUntil = 0;
     return;
   }
-  back = !back;
-  render();
-  if (!back) keepCardVisible();
+  flipCard();
 });
 get('prev').addEventListener('click', () => move(-1));
 get('next').addEventListener('click', () => move(1));
+get('reset-view').addEventListener('click', () => {
+  for (const field of ['search','chapter','category']) get(field).value = '';
+  get('scope').value = 'verified';
+  updateList(current()?.id);
+});
 for (const id of ['learned','unlearned','star']) get(id).addEventListener('click', () => mark(id));
 document.addEventListener('keydown', event => {
   if (event.target.closest('input, select, textarea') || event.altKey || event.ctrlKey || event.metaKey) return;
