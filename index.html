@@ -7,7 +7,7 @@
 <style>
 :root{
   color-scheme:light;
-  --paper:#eef1ed;--white:#fff;--ink:#18251f;--muted:#526158;--line:#dce3dd;
+  --paper:#f0f2ef;--white:#fff;--ink:#18251f;--muted:#526158;--line:#dce3dd;
   --accent:#174d3b;--wash:#edf4ee;
   font:16px/1.55 "PingFang SC","Microsoft YaHei UI",system-ui,sans-serif;
 }
@@ -109,13 +109,20 @@ main,.primary-dock{--side:26px}
   .study-tools>summary{top:max(12px,env(safe-area-inset-top));min-height:43px}
   .tools input[type=search],.filter-row select{font-size:16px}
   .toolbar{min-height:36px;margin:4px 0;color:var(--muted)}
-  .carousel.has-next{--peek:12px}
-  .card,.peek{border-radius:16px}
-  .flip-card{min-height:430px;min-height:max(310px,calc(100svh - 165px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));padding:22px 19px}
-  .front .flip-card{justify-content:flex-start;padding-top:clamp(60px,16svh,145px);padding-bottom:42px}
-  .front .prompt{font-size:clamp(1.24rem,5.8vw,1.73rem)}
+  #count{font-size:1.03rem;color:var(--ink)}
+  .carousel{
+    --card-height:max(260px,calc(100svh - 165px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+    margin-inline:calc(0px - var(--side));padding-inline:var(--side)
+  }
+  .carousel.has-next{--peek:0px}
+  .card,.peek{min-height:var(--card-height,430px);border-radius:19px;border-color:#e6ece7}
+  .peek{left:calc(100% - var(--side) + 8px);width:calc(100% - 2 * var(--side))}
+  .flip-card{min-height:var(--card-height,430px);padding:22px 20px}
+  .front .flip-card,.peek{justify-content:flex-start;padding-top:clamp(65px,13svh,120px);padding-bottom:40px}
+  .front .prompt{font-size:clamp(1.28rem,5.5vw,1.64rem);line-height:1.5}
   .card-details{padding:0 19px 13px}
-  .primary-dock{position:fixed;z-index:3;inset:auto 0 0;margin:0;padding:8px var(--side) calc(8px + env(safe-area-inset-bottom));background:var(--paper)}
+  .primary-dock{position:fixed;z-index:3;inset:auto 0 0;margin:0;padding:8px calc(var(--side) + 9px) calc(8px + env(safe-area-inset-bottom));background:var(--paper)}
+  .primary-dock button{min-height:49px;border-radius:16px;font-size:.97rem}
   .stats{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){.card,.peek{transition:none}}
