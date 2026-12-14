@@ -331,7 +331,7 @@ function render() {
   const hasNext = list.length > 1;
   get('carousel').classList.toggle('has-peek',hasNext);
   get('peek').hidden = !hasNext;
-  get('peek').textContent = hasNext ? list[(index-1+list.length)%list.length].question : '';
+  get('peek').textContent = hasNext ? list[(index+1)%list.length].question : '';
   get('study-action').textContent = back ? (hasNext ? '下一张' : '收起答案') : '显示答案';
   active().current = card.id;
   get('meta').textContent = `${card.id} · ${card.chapter}`;
@@ -416,8 +416,8 @@ function trackSwipe(channel, id, point, event) {
     swipeCommitted = true;
     skipSwipeClickUntil = Date.now()+650;
     resetDrag();
-    if (dx < 0) move(-1);
-    else move(1);
+    if (dx < 0) move(1);
+    else move(-1);
     return;
   }
   if (list.length > 1) {
