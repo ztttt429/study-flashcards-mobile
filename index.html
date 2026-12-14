@@ -409,7 +409,7 @@ function trackSwipe(channel, id, point, event) {
     skipSwipeClickUntil = Date.now()+650;
     resetDrag();
     if (dx < 0) move(-1);
-    else flipCard();
+    else move(1);
     return;
   }
   if (list.length > 1) {
