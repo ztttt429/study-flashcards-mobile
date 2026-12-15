@@ -130,13 +130,19 @@ main,.primary-dock{--side:26px}
 }
 @media(prefers-reduced-motion:reduce){.card,.peek{transition:none}}
 .card.simple{
-  --pane:var(--card-height,clamp(360px,calc(100dvh - 228px),720px));
-  height:var(--pane);overflow-y:auto;overflow-anchor:none;scrollbar-width:none
+  --pane:max(360px,calc(100vh - 218px));
+  --pane:max(360px,calc(100dvh - 218px));
+  overflow:visible;overflow-anchor:none
 }
-.simple::-webkit-scrollbar{display:none}
+.simple .recall{display:flex;flex-direction:column;min-height:var(--pane)}
+#jump-full{align-self:center;color:var(--muted);font-size:.86rem;border:0;background:none;padding:0 18px;margin:0 0 6px}
+.simple #full-copy{scroll-margin-top:20px}
+@media(min-width:601px){
+  .primary-dock{position:sticky;bottom:0;z-index:3;background:var(--paper);padding:10px 0}
+}
 .simple .flip-card{
   display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
-  min-height:100%;text-align:center;color:#151515;padding:clamp(38px,12svh,108px) 5.5% 28px
+  flex:1 0 auto;min-height:0;text-align:center;color:#151515;padding:clamp(38px,12svh,108px) 5.5% 28px
 }
 .simple .meta,.simple .keyword-box .answer-label,.simple #inline-full{display:none}
 .simple .prompt{font-size:clamp(1.17rem,5vw,1.45rem);line-height:1.55;color:inherit;font-weight:700;margin:0;text-wrap:balance}
@@ -146,7 +152,10 @@ main,.primary-dock{--side:26px}
 .simple #full-copy{padding-bottom:24px}
 .simple #full-copy .meta{display:block;margin-bottom:.6rem}
 @media(max-width:600px){
-  .card.simple{--pane:max(260px,calc(100dvh - 165px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));min-height:0}
+  .card.simple{--pane:var(--card-height,calc(100vh - 165px));min-height:0}
+  @supports(height:100dvh){
+    .card.simple{--pane:max(260px,calc(100dvh - 165px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
+  }
 }
 </style>
 </head>
@@ -172,10 +181,13 @@ main,.primary-dock{--side:26px}
   <div class="toolbar"><span id="count" role="status"></span><span id="state-label" hidden></span><button class="reset-view" id="reset-view" type="button" hidden>查看全部卡片</button></div>
   <div class="carousel" id="carousel">
   <article id="card" class="card front">
+    <div class="recall">
     <button class="flip-card" id="flip" type="button" aria-expanded="false" aria-controls="answer">
       <span class="meta" id="meta"></span><span class="prompt" id="question"></span>
       <span class="answer" id="answer" hidden><span class="keyword-box"><span class="answer-label">关键词</span><span class="answer-text" id="cues"></span></span><span id="inline-full"><span class="answer-label">完整答案</span><span class="answer-text" id="answer-text"></span></span></span>
     </button>
+    <button type="button" id="jump-full" aria-controls="full-copy" hidden>完整答案 ↓</button>
+    </div>
     <div class="card-details" id="card-details" hidden>
       <div id="full-copy" hidden><span class="meta" id="detail-meta"></span><span class="answer-label">完整答案</span><span class="answer-text" id="detail-answer"></span></div>
       <details class="disclosure" id="background"><summary id="background-label">讲课背景</summary><p id="background-text"></p><p id="background-link"></p></details>
@@ -359,7 +371,7 @@ function render() {
   get('question').textContent = card.question;
   const brief = shortAnswers[card.id];
   get('card').className = `card ${back ? 'back' : 'front'}${brief ? ' simple' : ''}`;
-  if (!back) get('card').scrollTop = 0;
+  get('jump-full').hidden = !back || !brief;
   get('flip').setAttribute('aria-expanded', back);
   get('answer').hidden = get('card-details').hidden = !back;
   if (back) {
@@ -394,10 +406,11 @@ function resetFace() {
 }
 function keepCardVisible() {
   const card = get('card');
-  if (!card.hidden && card.getBoundingClientRect().top < 0) card.scrollIntoView({block:'start'});
+  if (card.hidden) return;
+  if (!get('filter').open && window.scrollTo) window.scrollTo(0,0);
+  else if (card.getBoundingClientRect().top < 0) card.scrollIntoView({block:'start'});
 }
 function flipCard() {
-  get('card').scrollTop = 0;
   back = !back;
   render();
   if (!back) keepCardVisible();
@@ -434,8 +447,12 @@ function trackSwipe(channel, id, point, event) {
   const x = Math.abs(dx);
   const y = Math.abs(point.clientY-start.y);
   if (!start.axis) {
-    if (x >= 7 && x > y*1.12) start.axis = 'x';
-    else if (y >= 10 && y > x*1.2) start.axis = 'y';
+    if (y >= 7 && y >= x*.8) start.axis = 'y';
+    else if (x >= 7 && x > y*1.35) start.axis = 'x';
+  }
+  if (start.axis === 'x' && y >= 10 && y >= x*.8) {
+    start.axis = 'y';
+    resetDrag();
   }
   if (start.axis !== 'x') return;
   if (event.cancelable) event.preventDefault();
@@ -534,6 +551,10 @@ document.addEventListener('pointerup', event => {
 });
 document.addEventListener('pointercancel', event => {
   if (swipes.pointer?.id === event.pointerId) cancelSwipe('pointer');
+});
+get('jump-full').addEventListener('click', event => {
+  event.stopPropagation();
+  get('full-copy').scrollIntoView({block:'start'});
 });
 cardSurface.addEventListener('click', event => {
   if (event.target.closest('details')) return;
