@@ -88,3 +88,15 @@
  #quiz-root .qoption{gap:8px;padding:10px}
  .quizcard{padding:10px 12px}
 }
+
+.qtools{display:flex;align-items:center;gap:8px}
+#quiz-root .qtopicbtn{padding:0 10px;background:#e8f3ed;min-height:34px;border-radius:18px;white-space:nowrap}
+#qtopics[open]{display:flex;flex-direction:column;gap:10px;overflow:hidden}
+#quiz-root #qtopics input{width:100%;font-size:16px;flex-shrink:0}
+.qtresults{overflow:auto;overscroll-behavior:contain;line-height:1.65;overflow-wrap:anywhere}
+.qtcard{border-top:1px solid var(--border);margin-top:10px;padding-top:12px}
+.qtcard summary{cursor:pointer;color:var(--dark);padding:5px 0}
+.qtcard b{display:block;color:var(--ink);margin-top:5px}
+.qtcard>div{padding:10px 12px;background:#eff6f1;border-radius:12px;margin:6px 0}
+.qtcard details{font-size:15px}
+.qtcard p{white-space:pre-line;margin:4px 0 12px}

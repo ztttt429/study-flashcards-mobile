@@ -162,6 +162,91 @@ function record(q,a){
 const current=()=>bank[run.ids[run.pos]];
 const testing=()=>run.slot==='exam'&&!run.done;
 const orderFor=q=>run.order[q.id]||(run.order[q.id]=run.mix&&q.type!==2?shuffle(q.opts.map((_,i)=>i)):q.opts.map((_,i)=>i));
+// Match against the same verified cards as the study view. Build each index only on demand.
+const topicIndexes = new Map();
+const cleanTopic = text => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'');
+function phrases(text) {
+  const terms=new Set();
+  for(const word of text.toLowerCase().match(/[\p{L}\p{N}]+/gu)||[]){
+    for(const size of [2,3,4,6,8]){
+      for(let i=0;i+size<=word.length;i++) terms.add(word.slice(i,i+size));
+    }
+  }
+  return terms;
+}
+function topicIndex(key){
+  if(topicIndexes.has(key))return topicIndexes.get(key);
+  const cards=(key==='M'?decks.M:[...decks.K,...decks.X]).filter(c=>shortAnswers[c.id]);
+  const entries=cards.map(card=>({card,text:cleanTopic(card.question+card.answer+shortAnswers[card.id].join(' '))}));
+  const index=new Map();
+  entries.forEach(({card},i)=>{
+    const head=phrases(card.question);
+    const terms=phrases(card.question+' '+card.answer+' '+shortAnswers[card.id].join(' '));
+    for(const term of terms){
+      if(!index.has(term))index.set(term,[]);
+      index.get(term).push(head.has(term)?i+1:-i-1);
+    }
+  });
+  const result={entries,index};
+  topicIndexes.set(key,result);
+  return result;
+}
+function relatedCards(q,pool){
+  const scores=new Float64Array(pool.entries.length);
+  const lengths=new Uint8Array(scores.length);
+  function add(text,weight){
+    for(const term of phrases(text)){
+      const hits=pool.index.get(term);
+      if(!hits)continue;
+      const value=weight*Math.log((scores.length+1)/hits.length)*({2:.12,3:.38,4:1,6:2,8:3}[term.length]||0);
+      for(const hit of hits){
+        const i=Math.abs(hit)-1;
+        scores[i]+=value*(hit>0?1.45:1);
+        lengths[i]=Math.max(lengths[i],term.length);
+      }
+    }
+  }
+  add(q.q,1);
+  const answers=q.type===2?[]:[...q.answer].flatMap(l=>(q.opts[letters.indexOf(l)]||'').split(/[、，,；]/).map(cleanTopic)).filter(a=>a.length>=3);
+  const time=/时间|何时|哪年|哪一年|几月|日期|年代|年.*月/.test(q.q)||answers.some(a=>/\d{4}/.test(a));
+  if(q.type!==2)for(const letter of q.answer)add(q.opts[letters.indexOf(letter)]||'',1.15);
+  if(q.why&&!q.why.includes('暂缺'))add(q.why,.22);
+  const ranked=pool.entries.map(({card,text},i)=>{
+    const exact=answers.filter(a=>text.includes(a)).length;
+    const factor=card.category==='纯时间'&&!time ? .22 : 1;
+    const size=Math.pow(35+card.answer.length+card.question.length*2,.23);
+    return {card,score:(scores[i]+25*exact)*factor/size,length:lengths[i]};
+  })
+    .filter(item=>item.length>=3&&item.score>=3.5).sort((a,b)=>b.score-a.score);
+  const seen=new Set(),results=[];
+  for(const {card,score} of ranked){
+    if(score<ranked[0].score*.34||results.length===4)break;
+    const key=cleanTopic(shortAnswers[card.id].join(''));
+    if(seen.has(key)||seen.has(card.answer)||seen.has(card.question))continue;
+    seen.add(card.answer);seen.add(card.question);
+    seen.add(key);
+    results.push(card);
+  }
+  return results;
+}
+function showTopics(){
+  if(testing())return;
+  const q=current(),dlg=root.querySelector('#qtopics');
+  const key=course==='M'&&q.group<7?'M':'X';
+  const pool=topicIndex(key),suggestions=relatedCards(q,pool);
+  const input=dlg.querySelector('input'),body=dlg.querySelector('.qtresults');
+  function display(){
+    const term=cleanTopic(input.value);
+    const cards=term?pool.entries.filter(e=>e.text.includes(term)||cleanTopic(e.card.id).includes(term)).map(e=>e.card):suggestions;
+    body.innerHTML='<small>'+(key==='M'?'毛概':'习思及重点复习')+' · '+(term?'找到 '+cards.length+' 张':'按本题自动匹配')+'</small>'+
+      (cards.length?cards.map((card,i)=>'<details class="qtcard" '+(i===0?'open':'')+'><summary><small>'+esc(card.id+' · '+card.chapter)+'</small><b>'+esc(card.question)+'</b></summary>'+
+        '<div>'+shortAnswers[card.id].map(esc).join('<br>')+'</div><details><summary>完整答案</summary><p>'+esc(card.answer)+'</p></details></details>').join(''):
+        '<p>'+(term?'没有找到，试试更短的关键词。':'暂无明确匹配，可输入考点关键词查卡。')+'</p>');
+    body.scrollTop=0;
+  }
+  input.value='';input.oninput=display;display();dlg.showModal();
+}
+
 function question(scroll=true){
   const q=current(),i=q.id,n=run.ids.length,pos=run.pos,multi=q.type===1,selected=run.picks[i]||'';
   const reveal=run.done||!!run.graded[i],ok=selected===q.answer,exam=testing(),end=pos===n-1;
@@ -184,7 +269,7 @@ function question(scroll=true){
       ${exam?'已答 '+answered+' 题':run.done?btn('summary','返回结果','qtext'):'<label><input type="checkbox" id="qauto" '+(db.auto?'checked':'')+'>答对自动下一题</label>'}</div>
     <article class="quizcard">
       <div class="qrow"><span class="qtag">${kinds[q.type]}</span><small>题号 ${i+1}</small>
-      ${btn('star',svg('stars')+(db.stars[i]?'已收藏':'收藏'),'qtext qstar',false,'aria-pressed="'+!!db.stars[i]+'"')}</div>
+      <div class="qtools">${exam?'':btn('topics','考点卡','qtext qtopicbtn')}${btn('star',svg('stars')+(db.stars[i]?'已收藏':'收藏'),'qtext qstar',false,'aria-pressed="'+!!db.stars[i]+'"')}</div></div>
       <h2>${esc(q.q)}</h2>
       <div class="qoptions">${options}</div>
       ${reveal?`<div class="qfeedback ${ok?'good':'bad'}" role="status"><strong>${hint}</strong>
@@ -197,7 +282,12 @@ function question(scroll=true){
       ${btn(action,label,'qmain',action==='grade'&&!selected)}</div>
     <dialog id="qsheet"><div class="qrow"><h2>答题卡</h2>${btn('close','关闭','qtext')}</div>
       <p>${exam?'已答':'已提交'} ${answered} / ${n} 题</p>
-      <div class="qpages"></div><div class="qgrid"></div>${btn(run.done?'summary':'finish',run.done?'返回结果':exam?'交卷':'结束练习','qmain')}</dialog>`,scroll);
+      <div class="qpages"></div><div class="qgrid"></div>${btn(run.done?'summary':'finish',run.done?'返回结果':exam?'交卷':'结束练习','qmain')}</dialog>
+    <dialog id="qtopics" aria-labelledby="qtopic-title">
+      <div class="qrow"><strong id="qtopic-title">相关考点卡</strong>${btn('close','返回原题','qtext')}</div>
+      <input type="search" placeholder="搜索卡片关键词或编号" aria-label="搜索考点卡">
+      <div class="qtresults"></div>
+    </dialog>`,scroll);
   save();
 }
 function grade(){
@@ -337,7 +427,8 @@ root.addEventListener('click',e=>{
     case 'next':move(run.pos+1);break;
     case 'sheet':sheet(Math.floor(run.pos/50));break;
     case 'page':sheet(+arg);break;
-    case 'close':root.querySelector('dialog').close();break;
+    case 'topics':showTopics();break;
+    case 'close':b.closest('dialog').close();break;
     case 'jump':move(+arg);break;
     case 'finish':finish();break;
     case 'summary':summary();break;

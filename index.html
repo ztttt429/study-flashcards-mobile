@@ -658,8 +658,8 @@ selectCourse(location.hash==='#focus' ? 'K' : courses[state.active] ? state.acti
   function loadQuiz() {
     if (!pending) pending = Promise.all(['css','js'].map(ext => new Promise((resolve,reject) => {
       const el=document.createElement(ext==='css'?'link':'script');
-      if(ext==='css'){el.rel='stylesheet';el.href='practice.css?v=1'}
-      else el.src='practice.js?v=1';
+      if(ext==='css'){el.rel='stylesheet';el.href='practice.css?v=topics1'}
+      else el.src='practice.js?v=topics1';
       el.onload=resolve;
       el.onerror=()=>{el.remove();reject(new Error('资源未加载'))};
       document.head.append(el);
