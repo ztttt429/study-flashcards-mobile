@@ -1,448 +1,511 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f2f4ee">
-<title>跨文化交际 · 中文理论小卡</title>
-<style>:root{--ink:#182e28;--sub:#576e64;--g:#15523f;--bg:#f2f4ee;--line:#d7e0d7;--accent:#946020;--light:#e8f1ea;font:16px/1.55 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--ink);background:var(--bg);-webkit-text-size-adjust:100%}
-*{box-sizing:border-box}[hidden]{display:none!important}
-body,h1,h2,h3,p{margin:0}body{overflow-wrap:anywhere}
-button,summary,input{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}button,summary{cursor:pointer}button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;background:transparent;border:0;padding:0 12px;border-radius:12px;font-weight:600;transition:background .13s,color .13s,transform .13s}button:active:not(:disabled){transform:scale(.975)}button:disabled{opacity:.37;cursor:default}
-:focus-visible{outline:3px solid #c58437;outline-offset:3px}#q:focus{outline:none}
-#app,#paper{width:min(100% - 32px,674px);margin:auto}#app{padding:clamp(12px,3.1vh,32px) 0 6px;min-height:100svh;display:flex;flex-direction:column}
-header,.brand,#meter,.labelrow,#dock,.answerbar,.mhead,#chapnav,footer,.qcap{display:flex;align-items:center}
-header,footer,.answerbar,.mhead{justify-content:space-between}
-header{margin-bottom:18px}.brand{gap:10px}.brand div{display:flex;gap:12px;align-items:center}.brand h1{font-size:20px;letter-spacing:.02em}.brand span{font-size:14px;color:var(--sub);border-left:1px solid #c1d1c6;line-height:1.1;padding-left:12px}
-#catalog{color:var(--g);padding:0 4px 0 12px;font-size:15px}
-#tabs{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:3px;background:#e3e9e1;padding:4px;border-radius:15px}#tabs button{padding:0 2px;font-size:15px;font-weight:500;line-height:1.1;color:#425e53;min-height:40px}
-#tabs button[aria-pressed=true]{color:var(--g);background:white;font-weight:700;box-shadow:0 1px 4px #133d2b13}
-#tabs small{font:500 .88em/1.2 system-ui,sans-serif;font-variant-numeric:tabular-nums;opacity:.88}
-#meter{font-size:13px;color:var(--sub);gap:14px;min-height:52px;font-variant-numeric:tabular-nums}
-#num b{font-size:17px;color:var(--g);font-weight:700}
-.bar{height:4px;background:#d8e2da;flex:1;border-radius:8px;overflow:hidden}
-#fill{height:100%;border-radius:8px;background:#3b7e62;transition:width .24s}
-#study{display:flex;flex-direction:column;flex:1}
-#card,#result{display:flex;flex-direction:column;flex:1;position:relative;background:#fffefa;border-radius:23px;border:1px solid #dce3d8;padding:18px clamp(20px,5.1vw,40px) 26px;box-shadow:0 4px 14px #25472f06,0 1px 2px #27462c06}
-#card::before{content:"";position:absolute;top:0;left:clamp(20px,5.1vw,40px);height:3px;width:48px;background:var(--g);border-radius:0 0 5px 5px}
-.labelrow{gap:10px;color:var(--sub);font-size:13px}
-#chapter{margin-right:auto}#state{color:#986222;font-size:12px}#state.ok{color:#1d7052}
-#bookmark{width:44px;padding:0;margin-right:-10px;fill:transparent;color:#567566}
-#bookmark[aria-pressed=true]{fill:#dfb568;color:#936324}
-#middle{display:flex;flex-direction:column;justify-content:center;flex:1;padding:40px 0}
-#card:not(.open) #middle{cursor:pointer;min-height:295px}
-#question{width:100%}
-.qcap{gap:9px;color:#8b5c24;font-weight:600;font-size:13px;letter-spacing:1.5px;margin-bottom:16px}.qcap i{height:1.5px;width:23px;background:#b9864a}
-#q{font-size:clamp(24px,5.9vw,31px);line-height:1.52;font-weight:700;text-wrap:balance;letter-spacing:.01em}#q span{white-space:nowrap}#card:not(.open) #q:has(span){text-wrap:wrap}
-#helper{margin-top:24px}#tips{background:var(--light);color:#215942;font-size:14px;font-weight:500;gap:9px;padding:0 15px;border-radius:30px}
-#tips::before{content:"＋";font-size:17px;line-height:1}
-#tips[aria-expanded=true]::before{content:"－"}#hint{margin-top:12px;color:var(--sub);font-size:16px;line-height:1.7}
-#detailfoot{border-top:1px solid #e5e9e2;padding-top:15px;color:#62726b;font-size:13px;text-align:center}
-.open #detailfoot,.open #helper,.open .qcap{display:none}
-.open #middle{justify-content:flex-start;padding:12px 0 2px}
-.open #q{font-size:clamp(20px,4.7vw,24px);line-height:1.5}
-.answerbar{border-top:1px solid var(--line);padding-top:7px;margin:21px 0 6px}
-.answerbar h3{font-size:14px;color:var(--g);letter-spacing:.07em}
-#hide{font-size:13px;color:var(--sub);padding-right:0;font-weight:500}
-#answer{font-size:18px;line-height:1.92;letter-spacing:.01em}
-#answer p+p{margin-top:12px}
-strong{color:#135b41;font-weight:700}
-#example{font-size:15px;line-height:1.77;margin-top:21px;background:#f3f5ee;border-radius:13px;overflow:hidden;color:#345246}
-summary{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font-weight:600;list-style:none}summary::-webkit-details-marker{display:none}
-summary::after{content:"＋";font-size:17px;line-height:1}details[open] summary::after{content:"－"}
-#exbody{padding:0 16px 14px}#exbody p+p{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
-#dock{position:sticky;bottom:0;z-index:4;background:linear-gradient(transparent 0,var(--bg) 14px);padding:16px 0 max(8px,env(safe-area-inset-bottom));gap:10px}
-#dock button{min-height:54px;border:1px solid #d8e2d8;background:#fff;border-radius:15px}
-#dock #prev,#dock #next{width:54px;padding:0;color:var(--g);font-size:15px}
-button.primary,#dock .primary{flex:1;color:white;background:var(--g);border-color:var(--g);font-size:17px}
-#dock #again{flex:1;color:#804d1d;background:#fff8ea;border-color:#e8d8b8;font-weight:600}
-footer{color:#607168;font-size:12px;min-height:38px;padding:0 3px;gap:5px}footer button{font-weight:400;padding:0 2px;min-height:36px}
-#announce{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
-#result{justify-content:center;align-items:center;text-align:center;min-height:320px;gap:15px;padding-block:42px}
-#result h2{font-size:24px}#result p{max-width:400px;line-height:1.75;color:var(--sub)}
-#result div{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:7px}
-#result button{padding:0 18px;background:var(--light);color:var(--g);white-space:nowrap;min-height:48px}#result button:first-child{color:white;background:var(--g)}
-dialog{color:inherit;width:min(600px,calc(100% - 24px));border:0;padding:0;overflow:hidden;border-radius:22px;background:#fffefa;box-shadow:0 18px 70px #06291e22}dialog::backdrop{background:#112d2485}
-.drawer{padding:16px 22px 10px;display:flex;flex-direction:column;max-height:85vh;max-height:85dvh}.mhead h2{font-size:20px}#close{font-size:14px;color:var(--g);padding:0 0 0 12px}
-input{width:100%;flex:none;min-height:45px;margin-top:9px;border:1px solid var(--line);border-radius:10px;background:white;padding:7px 12px;font-size:16px}
-#chapnav{gap:5px;flex:none;margin:12px 0 6px}#chapnav button{flex:1;min-height:38px;padding:0 2px;border-radius:8px;font-size:14px;font-weight:500}
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>跨文化交际 · 分点背诵</title><style>:root{
+  color-scheme:light;
+  --paper:#f0f2ef;--white:#fff;--ink:#18251f;--muted:#526158;--line:#dce3dd;
+  --accent:#174d3b;--wash:#edf4ee;
+  font:16px/1.55 "PingFang SC","Microsoft YaHei UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink)}
+[hidden]{display:none!important}
+h1,h2,p{margin:0}
+a{color:var(--accent);overflow-wrap:anywhere}
+button,input,select{font:inherit;color:inherit}
+button,input,select{min-height:44px;border:1px solid var(--line);border-radius:9px;background:var(--white);padding:.42rem .65rem}
+button,select,summary{cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+main{position:relative;max-width:740px;margin:auto;padding:28px 26px 34px}
+main,.primary-dock{--side:26px}
+.header{display:flex;align-items:center;gap:20px;min-height:44px;padding-inline-end:85px}
+.header h1{font-size:1.14rem;font-weight:680;white-space:nowrap}
+.switch{display:inline-flex;gap:3px;border-radius:10px;background:#e2e8e2;padding:3px}
+.switch button{min-height:35px;border:0;background:transparent;padding:.2rem .68rem;white-space:nowrap;font-size:.88rem}
+.switch button[aria-pressed=true]{background:var(--white);color:var(--accent);font-weight:700}
+.study-tools>summary{
+  position:absolute;right:var(--side);top:28px;display:grid;place-items:center;
+  min-height:44px;min-width:66px;border:1px solid transparent;border-radius:9px;
+  padding:.18rem .48rem;list-style:none;color:var(--muted);font-size:.85rem
+}
+.study-tools>summary::-webkit-details-marker{display:none}
+.study-tools[open]>summary,.study-tools>summary[data-active=true]{background:var(--white);border-color:var(--line);color:var(--accent)}
+.tools{
+  margin:12px 0 5px;padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--white);
+  display:grid;gap:12px
+}
+.tools input[type=search]{width:100%;min-width:0}
+.filter-row{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
+.filter-row label{display:grid;gap:4px;font-size:.8rem;color:var(--muted);min-width:0}
+.filter-row select{width:100%;min-width:0}
+.tool-actions{display:flex;flex-wrap:wrap;gap:6px}
+.tool-actions button{font-size:.83rem}
+.tool-actions button[aria-pressed=true]{background:var(--wash);border-color:#98aea1;color:var(--accent);font-weight:650}
+.toolbar{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;min-height:42px;margin:9px 0 4px;color:var(--muted)}
+#count{font-size:1rem;font-weight:650;font-variant-numeric:tabular-nums}
+#state-label{font-size:.78rem}
+.reset-view{min-height:32px;padding:.2rem .45rem;font-size:.79rem;color:var(--accent)}
+.carousel{--drag:0px;--peek:0px;overflow:hidden;position:relative}
+.carousel.has-peek{--peek:14px}
+.card,.peek{border:1px solid var(--line);border-radius:18px;background:var(--white)}
+.card{
+  position:relative;z-index:1;margin-right:var(--peek);overflow:hidden;cursor:pointer;
+  scroll-margin-top:14px;transform:translateX(var(--drag));transition:transform .18s ease-out
+}
+.peek{
+  position:absolute;inset:0 auto 0 calc(100% - var(--peek) + 8px);width:calc(100% - var(--peek));
+  display:grid;justify-items:center;align-content:start;padding:clamp(54px,14vh,124px) 22px 20px;
+  color:var(--muted);font-size:clamp(1.15rem,5vw,1.55rem);font-weight:650;text-align:center;
+  transform:translateX(var(--drag));transition:transform .18s ease-out
+}
+.carousel.dragging .card,.carousel.dragging .peek{transition:none;user-select:none}
+.carousel,.card,.flip-card{touch-action:pan-y;touch-action:pan-y pinch-zoom}
+.flip-card{
+  display:block;width:100%;min-height:390px;padding:30px;border:0;border-radius:0;
+  text-align:left;background:transparent;touch-action:pan-y pinch-zoom
+}
+.flip-card:focus-visible{outline-offset:-5px}
+.front .flip-card{display:flex;align-items:center;justify-content:center}
+.meta{display:block;color:var(--muted);font-size:.8rem;overflow-wrap:anywhere}
+.front .meta{display:none}
+.prompt{
+  display:block;max-width:100%;font-size:clamp(1.35rem,4.5vw,1.95rem);font-weight:700;
+  line-height:1.48;white-space:pre-wrap;overflow-wrap:anywhere
+}
+.front .prompt{text-align:center}
+.back .prompt{font-size:.94rem;font-weight:600;margin:.5rem 0 .9rem;color:var(--muted)}
+.back .flip-card{min-height:0;padding-bottom:20px}
+.answer{display:grid;gap:17px}
+.answer-label{display:block;font-size:.79rem;font-weight:700;color:var(--accent);margin-bottom:4px}
+.keyword-box{display:block;background:var(--wash);border-radius:10px;padding:11px 14px}
+.answer-text{display:block;font-size:1.03rem;line-height:1.73;white-space:pre-wrap;overflow-wrap:anywhere}
+.card-details{display:grid;padding:0 30px 16px;cursor:default}
+.disclosure{border-top:1px solid var(--line);padding:.46rem 0;font-size:.86rem;color:var(--muted)}
+.disclosure summary{line-height:1.5;padding:.25rem 0;color:var(--ink);font-weight:600}
+.disclosure p{white-space:pre-wrap;margin-top:.45rem}
+.disclosure ul{margin:.35rem 0;padding-inline-start:1.25rem}
+.empty{border:1px dashed #bbc8be;border-radius:13px;padding:2rem 1rem;text-align:center;color:var(--muted)}
+.primary-dock{margin-top:12px;display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:8px}
+.primary-dock button{width:100%;min-height:52px;border:0;border-radius:12px;background:var(--accent);color:white;font-weight:700}
+.primary-dock .previous-action{background:var(--white);color:var(--accent);font-size:1.45rem;line-height:1}
+.primary-dock .star-action{background:var(--white);color:var(--accent);font-size:1.45rem;line-height:1}
+.primary-dock .star-action[aria-pressed=true]{background:var(--wash);box-shadow:inset 0 0 0 1px #98aea1}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:.6rem 0}
+.stats h2{font-size:.92rem}
+.rate{display:grid;grid-template-columns:1fr auto;gap:0 8px;padding:.25rem 0;font-size:.8rem}
+.rate progress{grid-column:1/-1;width:100%;height:.55rem;accent-color:var(--accent)}
+.library,.transfer{display:flex;flex-wrap:wrap;gap:8px 12px;padding:.45rem 0}
+.transfer{align-items:center}
+.status{color:var(--muted);font-size:.85rem}
+.alert{color:#853c23;margin:.5rem 0}
+@media(max-width:600px){
+  main,.primary-dock{--side: max(14px,env(safe-area-inset-left),env(safe-area-inset-right))}
+  main{padding:max(12px,env(safe-area-inset-top)) var(--side) calc(78px + env(safe-area-inset-bottom))}
+  .header{min-height:41px;gap:8px;padding-inline-end:73px}
+  .header h1{display:none}
+  .switch button{min-height:37px}
+  .study-tools>summary{top:max(12px,env(safe-area-inset-top));min-height:43px}
+  .tools input[type=search],.filter-row select{font-size:16px}
+  .toolbar{min-height:36px;margin:4px 0;color:var(--muted)}
+  #count{font-size:1.03rem;color:var(--ink)}
+  .carousel{
+    --card-height:max(260px,calc(100svh - 165px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+    margin-inline:calc(0px - var(--side));padding-inline:var(--side)
+  }
+  .carousel.has-peek{--peek:0px}
+  .card,.peek{min-height:var(--card-height,430px);border-radius:19px;border-color:#e6ece7}
+  .peek{left:calc(100% - var(--side) + 8px);width:calc(100% - 2 * var(--side))}
+  .flip-card{min-height:var(--card-height,430px);padding:22px 20px}
+  .front .flip-card,.peek{justify-content:flex-start;padding-top:clamp(65px,13svh,120px);padding-bottom:40px}
+  .front .prompt{font-size:clamp(1.28rem,5.5vw,1.64rem);line-height:1.5}
+  .card-details{padding:0 19px 13px}
+  .primary-dock{position:fixed;z-index:3;inset:auto 0 0;margin:0;padding:8px calc(var(--side) + 9px) calc(8px + env(safe-area-inset-bottom));background:var(--paper)}
+  .primary-dock button{min-height:49px;border-radius:16px;font-size:.97rem}
+  .stats{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.card,.peek{transition:none}}
+.card.simple{
+  --pane:max(360px,calc(100vh - 218px));
+  --pane:max(360px,calc(100dvh - 218px));
+  overflow:visible;overflow-anchor:none
+}
+.simple .recall{display:flex;flex-direction:column;min-height:var(--pane)}
+#jump-full{align-self:center;color:var(--muted);font-size:.86rem;border:0;background:none;padding:0 18px;margin:0 0 6px}
+.simple #full-copy{scroll-margin-top:20px}
+@media(min-width:601px){
+  .primary-dock{position:sticky;bottom:0;z-index:3;background:var(--paper);padding:10px 0}
+}
+.simple .flip-card{
+  display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
+  flex:1 0 auto;min-height:0;text-align:center;color:#151515;padding:clamp(38px,12svh,108px) 5.5% 28px
+}
+.simple .meta,.simple .keyword-box .answer-label,.simple #inline-full{display:none}
+.simple .prompt{font-size:clamp(1.17rem,5vw,1.45rem);line-height:1.55;color:inherit;font-weight:700;margin:0;text-wrap:balance}
+.simple .keyword-box{margin-top:18px;border-top:1px solid #ebebeb;background:none;border-radius:0;padding:16px 0 0}
+.simple #cues{font-size:clamp(1.12rem,4.8vw,1.32rem);line-height:1.8;text-wrap:balance}
+.simple .card-details{padding:18px 6% 32px}
+.simple #full-copy{padding-bottom:24px}
+.simple #full-copy .meta{display:block;margin-bottom:.6rem}
+@media(max-width:600px){
+  .card.simple{--pane:var(--card-height,calc(100vh - 165px));min-height:0}
+  @supports(height:100dvh){
+    .card.simple{--pane:max(260px,calc(100dvh - 165px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
+  }
+}
+@media(max-width:420px){.switch button{font-size:clamp(12px,3.55vw,14px);padding-inline:clamp(5px,1.9vw,9px)}.header{padding-inline-end:0}.study-tools>summary{font-size:13px;padding-inline:5px}}
+@media(max-width:350px){.switch button{padding-inline:4px}.switch{gap:0}}
+.mode-tabs{display:flex;gap:clamp(9px,5vw,24px);margin:0 2px 10px;border-bottom:1px solid #d3ded5}
+.mode-tabs #ic-link{margin-left:auto;color:var(--accent);font-weight:600;white-space:nowrap}
+@media(max-width:360px){.mode-tabs #ic-link,.mode-tabs #recite-link,.mode-tabs #quiz-link{font-size:15px;gap:4px;padding-inline:3px}}
+.mode-tabs a{display:flex;align-items:center;justify-content:center;gap:7px;font-size:16px;min-height:43px;text-decoration:none;position:relative;color:var(--muted);padding:0 6px}
+.mode-tabs svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;fill:none}
+.mode-tabs a[aria-current]{font-weight:700;color:var(--accent)}
+.mode-tabs a[aria-current]:after{content:"";height:3px;background:currentColor;border-radius:4px;position:absolute;bottom:-1px;left:0;right:0}
+#recite-root{position:relative}
+#recite-root .study-tools>summary{top:0;right:0}
+@media(max-width:600px){
+  main{padding-top:max(3px,env(safe-area-inset-top))}
+  .carousel,.card.simple{--card-height:max(260px,calc(100svh - 210px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}
+  .card.simple{--pane:var(--card-height)}
+  @supports(height:100dvh){.card.simple{--pane:max(260px,calc(100dvh - 210px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))}}
+}
+:root{--g:var(--accent);--sub:var(--muted)}
+.mode-tabs{align-items:center;gap:12px}
+.mode-tabs .page-name,.mode-tabs button{display:flex;align-items:center;gap:6px;justify-content:center;border:none;background:none;min-height:43px;padding:0 5px;color:var(--muted);font-size:15px;border-radius:0}
+.mode-tabs .page-name{color:var(--accent);font-size:16px;font-weight:700;position:relative;margin-right:auto}
+.page-name:after{content:"";height:3px;background:currentColor;border-radius:4px;position:absolute;bottom:-1px;left:0;right:0}
+.mode-tabs #tips[aria-expanded=true]{color:var(--accent);font-weight:700}
+.header{gap:12px}.header .switch button{padding-inline:clamp(6px,2.4vw,12px)}
+#unitpicker{position:relative;display:flex;align-items:center;color:var(--muted);font-size:.86rem;min-height:33px;gap:4px;padding:0 4px}
+#unitpicker svg{width:13px;height:13px;stroke:currentColor;stroke-width:1.8;fill:none}
+#units{position:absolute;inset:0;opacity:0;min-height:30px;width:100%;font-size:16px}
+#unitpicker:focus-within{outline:2px solid var(--accent);border-radius:5px}
+#hint{font-weight:400;color:var(--muted);font-size:1rem;line-height:1.8}
+#cues{font-weight:400}
+#cues span,#question span{vertical-align:top}
+@media(min-width:601px){.card.simple{--pane:max(350px,calc(100dvh - 275px))}}
+@media(max-width:600px) and (max-height:740px){
+ .simple .flip-card{padding-top:clamp(30px,7svh,54px);padding-bottom:12px}
+ .simple .keyword-box{margin-top:14px;padding-top:12px}
+ .simple #cues{font-size:17px;line-height:1.65}
+}
+@media(max-width:600px) and (max-height:620px){
+ .simple .flip-card{padding-top:24px;padding-bottom:8px}
+ .simple .keyword-box{margin-top:10px;padding-top:9px}
+ .simple #cues{font-size:16px;line-height:1.55}
+ .simple .prompt{font-size:18px}
+ #ratebox button{min-height:40px}
+}
+#cues .line{display:block}
+#ratebox{display:flex;align-items:center;justify-content:center;gap:20px;padding-bottom:6px}
+#ratebox button{font-size:.86rem;color:var(--muted);padding:0 12px;border:none;background:none}
+#ratebox button[aria-pressed=true],#ratebox button:hover{color:var(--accent);background:var(--wash)}
+#ratebox button[aria-pressed=true]{font-weight:650}
+#result{margin-top:8px;background:white;border:1px solid var(--line);border-radius:18px;text-align:center;padding:clamp(36px,10vh,82px) 20px}
+#result h2{font-size:1.26rem}
+#result p{margin:.85rem 0 1.55rem;font-size:.95rem;color:var(--muted)}
+#result div{width:min(345px,100%);margin:auto;display:grid;gap:9px}
+#result button:first-child{background:var(--accent);color:white}
+#summary{font-size:.93rem;line-height:1.7}#local{font-size:.79rem;color:var(--muted)}
+#statsrow{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+#statsrow button{font-size:.86rem}
+#currentgroup{color:var(--accent);font-size:.88rem}
+dialog{color:inherit;width:min(600px,calc(100% - 24px));border:0;padding:0;overflow:hidden;border-radius:18px;background:#fff;box-shadow:0 18px 70px #06291e22}
+dialog::backdrop{background:#112d2485}
+.drawer{padding:14px 18px;display:flex;flex-direction:column;max-height:85vh;max-height:85dvh}
+.mhead,.mhead h2,#chapnav{display:flex;align-items:center}
+.mhead{justify-content:space-between;margin-bottom:.6rem}.mhead h2{font-size:18px}
+#close{border:0;font-size:14px;color:var(--accent)}
+#find{width:100%;flex:none}
+#chapnav{gap:5px;flex:none;margin:12px 0}
+#chapnav button{flex:1;min-height:38px;padding:0 2px;border-radius:8px;font-size:14px}
 #chapnav button[aria-pressed=true]{color:var(--g);background:#deebe2;font-weight:700}
 #list{overflow:auto;overscroll-behavior:contain;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.entry{display:flex;width:100%;font-size:15px;font-weight:500;line-height:1.55;align-items:baseline;text-align:left;gap:10px;border-bottom:1px solid #e8ece5;padding:14px 4px;border-radius:0}
+.entry{display:flex;width:100%;font-size:15px;font-weight:500;line-height:1.55;align-items:baseline;text-align:left;gap:10px;border:0;border-bottom:1px solid #e8ece5;padding:14px 4px;border-radius:0}
 .entry:last-child{border:0}.entry span{flex:1}.entry i{font:600 13px/1.5 system-ui;color:var(--sub)}
-.entry small{font-size:12px;color:var(--g)}.entry[aria-current=true]{background:#edf3ee;color:var(--g)}.mfoot{font-size:12px;color:var(--sub);padding:11px 0 3px}
+.entry small{font-size:12px;color:var(--g)}.entry[aria-current=true]{background:var(--wash);color:var(--g)}
 #list>p{padding:30px 5px}
-@media (hover:hover){.entry:hover,#tabs button:hover,#chapnav button:hover,#bookmark:hover,#tips:hover,summary:hover{background:#dfeae2}button:hover:not(:disabled){filter:brightness(.96)}}
-@media(min-height:960px){#app{min-height:0}#card:not(.open){min-height:565px}.open{min-height:510px}}
-@media(max-width:520px){
-#app{width:calc(100% - 24px);padding-top:max(9px,env(safe-area-inset-top));padding-bottom:0}
-.brand div{gap:9px}.brand{gap:8px}.brand h1{font-size:18px}.brand span{font-size:13px;padding-left:9px}.brand svg{width:30px;height:30px}
-header{margin:0 2px 9px}#tabs{gap:2px}#tabs button{font-size:14px;gap:5px;min-height:39px}
-#meter{min-height:43px;gap:10px;padding:0 3px}
-#card{border-radius:20px;padding:10px 20px 19px}#card:not(.open) #middle{min-height:245px;padding:26px 0 48px}
-#q{font-size:24px}#helper{margin-top:20px}#hint{font-size:15px}
-.open #middle{padding:5px 0 0}.open #q{font-size:20px}#answer{font-size:17px;line-height:1.83}
-.answerbar{padding-top:2px;margin:15px 0 2px}#example{margin-top:16px}
-#dock{gap:7px;padding-top:13px}#dock button{min-height:50px;font-size:15px;padding:0 7px}#dock #prev,#dock #next{width:44px}
-#dock .primary{font-size:16px}.drawer{padding:12px 14px}#chapnav button{font-size:13px}#state{font-size:12px}.labelrow{gap:6px}
-}
-@media(max-width:355px){.brand span{font-size:12px}.brand h1{font-size:16px}.brand svg{width:26px}.brand div{gap:6px}#tabs button{font-size:13px;gap:2px}#card{padding-inline:16px}#q{font-size:22px}#dock{gap:5px}#dock #again{font-size:14px}#dock #prev,#dock #next{width:40px}#chapter{font-size:12px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-#paper{padding-block:22px}#paper h1{font-size:25px}#paper>p{font-size:14px;color:var(--sub);margin:8px 0 20px}#paper article{border-top:1px solid var(--line);padding:22px 0;break-inside:avoid}#paper h2{font-size:19px;margin:6px 0}#paper article p{margin:5px 0;line-height:1.8}#paper small{font-size:13px;color:var(--sub)}
+@media(max-width:420px){.mode-tabs{gap:5px}.header .switch button{padding-inline:1.8vw}.drawer{padding:10px 12px}#chapnav button{font-size:13px}}
+@media(max-width:355px){.header .switch button{padding-inline:1.6vw}.mode-tabs button{font-size:14px;padding-inline:3px}}
+#paper{width:min(93%,680px);margin:auto;padding-block:20px}#paper h1{font-size:23px}#paper article{border-top:1px solid var(--line);padding:17px 0;break-inside:avoid}
+#paper h2{font-size:18px;margin:6px 0}#paper article p{margin:4px 0;line-height:1.7}#paper small{font-size:13px;color:var(--muted)}#paper h3{font-size:16px;margin:12px 0 0}
 .ready #paper{display:none}
-@page{margin:14mm 16mm;size:A4}
-@media print{body,html{background:white;font:11pt/1.45 "Microsoft YaHei","PingFang SC",sans-serif}#app,dialog{display:none!important}.ready #paper,#paper{display:block!important;width:auto;padding:0}#paper h1{font-size:17pt}#paper>p{font-size:10pt;margin:0 0 7pt}#paper h2{font-size:12pt}#paper article{padding:9pt 0}#paper article p{margin:3pt 0;line-height:1.55}#paper article:nth-of-type(3n+1):not(:first-of-type){break-before:page}#paper small{font-size:9.5pt}}
-#tabs{grid-template-columns:1.05fr 1fr 1.15fr 1fr 1fr}
-#unitbar{margin:13px 0 0;display:flex;align-items:center;gap:10px;color:var(--sub);font-size:14px}
-#unitbar label{white-space:nowrap;padding-left:3px}
-#units{width:100%;min-width:0;flex:1;display:block;font-weight:600;line-height:1.45;font-family:inherit;font-size:16px;color:var(--g);background:#fffefa;border-radius:10px;border:1px solid var(--line);padding:8px;min-height:44px;text-overflow:ellipsis}
-#hint{color:#426d59}
-#card.open #middle{justify-content:center;padding:20px 0 53px}
-.open #q{font-size:clamp(22px,5.4vw,28px)}
-#answer{font-size:clamp(20px,4.95vw,23px);line-height:1.83}
-#answer strong{background:linear-gradient(transparent 70%,#dceee0 70%);color:var(--g)}
-#result button{white-space:normal;max-width:100%;padding:8px 14px}
-#result div{display:grid;gap:8px;width:min(340px,100%)}
-#paper h3{font-size:16px;margin-top:12px}
-@media(max-width:480px){
-#tabs button{gap:3px;padding:0;font-size:14px}
-#tabs{gap:1px}#card:not(.open) #middle{min-height:194px}
-#unitbar{margin-top:9px}#units{padding:7px}
-#card.open #middle{padding:12px 0 40px}
-}
-@media(max-width:360px){#tabs button{font-size:12px;gap:2px}#answer{font-size:18px}}
-@media print{#paper article{padding:9pt 0}#paper h2{margin:2pt 0 5pt}#paper h3{font-size:10.5pt;margin-top:5pt}#paper article p{font-size:10pt;line-height:1.4;margin:1.5pt 0}#paper article:nth-of-type(3n+1):not(:first-of-type){break-before:auto}}
-</style>
-<style>header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
-.return-site{color:var(--g);font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:2px;min-height:44px;justify-self:start;text-decoration:none;border-radius:6px;white-space:nowrap}
-#catalog{justify-self:end}.brand{justify-self:center}.brand h1{white-space:nowrap}
-@media(max-width:550px){header .brand>svg,header .brand span{display:none}.return-site{font-size:14px}.return-site svg{width:15px}}
-</style>
-<style>
-header{margin-bottom:2px}
-.versions{display:flex;gap:18px;justify-content:center;margin:0 0 12px;border-bottom:1px solid #d3ded5}
-.versions a{display:flex;gap:6px;align-items:center;justify-content:center;min-height:44px;color:var(--sub);font-weight:500;font-size:16px;border-bottom:3px solid transparent;text-decoration:none;padding:0 7px}
-.versions [aria-current]{color:var(--g);font-weight:700;border-color:currentColor}
-.versions small{font:500 13px system-ui}
-@media(max-width:520px){.versions{margin-bottom:9px;gap:12px}.versions a{font-size:15px}.brand span{display:none}}
-@media(max-width:355px){.versions{gap:4px}.versions a{padding-inline:4px}#catalog{padding-inline:2px}}
-</style>
-</head>
-<body>
-<div id="paper">
-<h1>跨文化交际 · 中文理论小卡</h1>
-<p>30 组 · 110 张中文理论小卡　/　前 9 组为重点</p><article><small>第 01 组　·　重点</small><h2>霍夫斯泰德的文化维度理论</h2>
-<div class="item"><h3>1. 霍夫斯泰德的文化维度理论是什么？</h3><p>它通过比较不同社会的<strong>价值取向</strong>，解释人们在观念和行为上为什么会有文化差异。</p></div>
-<div class="item"><h3>2. 课件中的霍夫斯泰德理论包括哪五个维度？</h3><p>五个维度是<strong>个人主义与集体主义、权力距离、不确定性规避、男性化与女性化、长期取向与短期取向</strong>。</p></div>
+@media print{body,html{background:white;font:11pt/1.45 "Microsoft YaHei","PingFang SC",sans-serif}#app,dialog{display:none!important}.ready #paper,#paper{display:block!important;width:auto;padding:0}#paper h1{font-size:17pt}#paper h2{font-size:12pt}#paper article{padding:8pt 0}#paper h3{font-size:10.5pt;margin-top:5pt}#paper article p{font-size:10pt;line-height:1.4;margin:1.5pt 0}}
+</style><style>
+.mode-tabs .return-site{padding:0;min-width:28px}
+.mode-tabs .full-link{white-space:nowrap}
+@media(max-width:470px){.mode-tabs{gap:4px}.mode-tabs .page-name svg{display:none}.mode-tabs .page-name,.mode-tabs button,.mode-tabs .full-link{font-size:14px;white-space:nowrap;padding-inline:3px;gap:3px}}
+@media(max-width:355px){.mode-tabs button svg{display:none}}
+</style></head><body>
+<div id="paper"><h1>跨文化交际 · 分点背诵</h1><article><small>第 01 组　·　重点</small><h2>霍夫斯泰德的文化维度理论</h2><div class="item"><h3>1. 霍夫斯泰德的文化维度理论是什么？</h3><p>比较不同社会的价值取向，解释观念和行为差异</p></div>
+<div class="item"><h3>2. 霍夫斯泰德的文化维度理论包括哪五个维度？</h3><p>个人主义与集体主义、权力距离、不确定性规避、男性化与女性化、长期取向与短期取向</p></div>
 </article>
-<article><small>第 02 组　·　重点</small><h2>个人主义与集体主义</h2>
-<div class="item"><h3>1. 个人主义与集体主义这一维度考察什么？</h3><p>它考察个人与群体的关系，尤其是两者的目标发生冲突时，<strong>哪一方的目标优先</strong>。</p></div>
-<div class="item"><h3>2. 什么是个人主义？</h3><p>个人主义强调<strong>独立自主和个人成就</strong>，重视个人选择与竞争，主张个人对自己和直系亲属负责。</p></div>
-<div class="item"><h3>3. 什么是集体主义？</h3><p>集体主义强调<strong>群体归属和共同利益</strong>，重视忠诚、合作与和谐，群体成员相互照顾、彼此依赖。</p></div>
+<article><small>第 02 组　·　重点</small><h2>个人主义与集体主义</h2><div class="item"><h3>1. 个人主义与集体主义的区分标准是什么？</h3><p>个人与群体目标冲突时，哪一方优先</p></div>
+<div class="item"><h3>2. 什么是个人主义？</h3><p>个人利益优先，重视独立自主、个人选择和成就</p></div>
+<div class="item"><h3>3. 什么是集体主义？</h3><p>群体利益优先，重视归属、忠诚、合作与和谐</p></div>
 </article>
-<article><small>第 03 组　·　重点</small><h2>权力距离</h2>
-<div class="item"><h3>1. 什么是权力距离？</h3><p>权力距离指一个社会或组织中，<strong>权力较小的成员</strong>在多大程度上预期并接受权力分配不平等。</p></div>
-<div class="item"><h3>2. 高权力距离文化有什么特点？</h3><p>人们较容易接受<strong>等级差异</strong>，强调服从权威，倾向于由权力较大的人作决定。</p></div>
-<div class="item"><h3>3. 低权力距离文化有什么特点？</h3><p>人们强调<strong>平等与参与</strong>，把等级看作分工的需要，鼓励成员表达不同意见。</p></div>
+<article><small>第 03 组　·　重点</small><h2>权力距离</h2><div class="item"><h3>1. 什么是权力距离？</h3><p>权力较小的成员预期并接受权力分配不平等的程度</p></div>
+<div class="item"><h3>2. 高权力距离文化有什么特点？</h3><p>接受等级差异、服从权威、决策集中</p></div>
+<div class="item"><h3>3. 低权力距离文化有什么特点？</h3><p>强调平等、鼓励参与决策、允许不同意见</p></div>
 </article>
-<article><small>第 04 组　·　重点</small><h2>不确定性规避</h2>
-<div class="item"><h3>1. 什么是不确定性规避？</h3><p>不确定性规避指人们面对未知、模糊或缺少明确规则的情境时，<strong>感到不安或受到威胁的程度</strong>。</p></div>
-<div class="item"><h3>2. 高不确定性规避文化有什么特点？</h3><p>人们对模糊情境的<strong>容忍度较低</strong>，倾向于用明确的计划、规则和程序减少不确定性。</p></div>
-<div class="item"><h3>3. 低不确定性规避文化有什么特点？</h3><p>人们对模糊情境的<strong>容忍度较高</strong>，更能接受变化和不同意见，也更愿意尝试新方法。</p></div>
+<article><small>第 04 组　·　重点</small><h2>不确定性规避</h2><div class="item"><h3>1. 什么是不确定性规避？</h3><p>面对未知或模糊情境时感到不安或受威胁的程度</p></div>
+<div class="item"><h3>2. 高不确定性规避文化有什么特点？</h3><p>对模糊情境容忍度低，依赖明确的规则和计划</p></div>
+<div class="item"><h3>3. 低不确定性规避文化有什么特点？</h3><p>对模糊情境容忍度高，接受变化和不同意见</p></div>
 </article>
-<article><small>第 05 组　·　重点</small><h2>男性化与女性化</h2>
-<div class="item"><h3>1. 文化的男性化与女性化衡量什么？</h3><p>这一维度衡量一个社会<strong>更推崇哪些价值</strong>，与人口中的男女比例无关。</p></div>
-<div class="item"><h3>2. 男性化文化重视什么？</h3><p>男性化文化重视<strong>竞争、抱负、成就和物质回报</strong>，对社会性别角色的划分也较明确。</p></div>
-<div class="item"><h3>3. 女性化文化重视什么？</h3><p>女性化文化重视<strong>关怀、谦逊、合作和生活质量</strong>，对社会性别角色的要求也更灵活。</p></div>
+<article><small>第 05 组　·　重点</small><h2>男性化与女性化</h2><div class="item"><h3>1. 男性化与女性化这一维度衡量什么？</h3><p>社会更重视竞争与成就，还是关怀与生活质量</p></div>
+<div class="item"><h3>2. 男性化文化有什么特点？</h3><p>重视竞争、抱负、成就和物质回报，性别角色划分明确</p></div>
+<div class="item"><h3>3. 女性化文化有什么特点？</h3><p>重视关怀、谦逊、合作和生活质量，性别角色划分灵活</p></div>
 </article>
-<article><small>第 06 组　·　重点</small><h2>长期取向与短期取向</h2>
-<div class="item"><h3>1. 长期取向和短期取向这一维度考察什么？</h3><p>它考察人们如何权衡<strong>未来回报</strong>与传统及当前的社会义务。</p></div>
-<div class="item"><h3>2. 什么是长期取向？</h3><p>长期取向着眼于未来，重视<strong>节俭、储蓄和坚持</strong>，愿意为长远目标付出当下的努力。</p></div>
-<div class="item"><h3>3. 什么是短期取向？</h3><p>短期取向重视<strong>传统和当前的社会义务</strong>，强调个人的稳定性、维护面子和礼尚往来。</p></div>
+<article><small>第 06 组　·　重点</small><h2>长期取向与短期取向</h2><div class="item"><h3>1. 长期取向与短期取向的区分标准是什么？</h3><p>更看重未来回报，还是传统和当前的社会义务</p></div>
+<div class="item"><h3>2. 什么是长期取向？</h3><p>着眼长远回报，重视节俭、储蓄和坚持</p></div>
+<div class="item"><h3>3. 什么是短期取向？</h3><p>重视传统和当前义务，讲究稳定、面子和礼尚往来</p></div>
 </article>
-<article><small>第 07 组　·　重点</small><h2>高语境与低语境</h2>
-<div class="item"><h3>1. 霍尔依据什么区分高语境和低语境交际？</h3><p>区分的依据是理解信息时，对<strong>共同背景和具体情境</strong>的依赖程度。</p></div>
-<div class="item"><h3>2. 什么是高语境交际？</h3><p>高语境交际中，大部分信息要从<strong>共同经验、彼此关系和具体情境</strong>中理解，语言表达往往比较含蓄。</p></div>
-<div class="item"><h3>3. 什么是低语境交际？</h3><p>低语境交际中，大部分信息由<strong>明确的语言和符号</strong>直接传达，听者较少需要借助背景推断。</p></div>
-<div class="item"><h3>4. 同一种文化中可以同时存在高语境和低语境交际吗？</h3><p>可以。高低语境是<strong>连续的程度差异</strong>，同一种文化中可以同时出现两种交际方式。</p></div>
+<article><small>第 07 组　·　重点</small><h2>高语境与低语境</h2><div class="item"><h3>1. 高语境和低语境交际的区分标准是什么？</h3><p>理解信息时对共同背景和具体情境的依赖程度</p></div>
+<div class="item"><h3>2. 什么是高语境交际？</h3><p>信息主要靠共同经验、彼此关系和情境传达，表达含蓄</p></div>
+<div class="item"><h3>3. 什么是低语境交际？</h3><p>信息主要靠明确的语言和符号传达，表达直接</p></div>
+<div class="item"><h3>4. 同一种文化中，高语境和低语境交际能否并存？</h3><p>可以，高低语境是程度上的差异</p></div>
 </article>
-<article><small>第 08 组　·　重点</small><h2>单时制与多时制</h2>
-<div class="item"><h3>1. 霍尔的单时制与多时制理论主要讨论什么？</h3><p>它讨论人们如何<strong>安排时间、组织任务</strong>，以及怎样权衡日程安排和人际关系。</p></div>
-<div class="item"><h3>2. 什么是单时制？</h3><p>单时制把时间划分为连续的时段，倾向于<strong>一次专心做一件事</strong>，重视计划、守时和截止日期。</p></div>
-<div class="item"><h3>3. 什么是多时制？</h3><p>多时制允许<strong>同时处理多件事</strong>，时间安排可随人际需要灵活调整，往往把人际关系放在日程之前。</p></div>
+<article><small>第 08 组　·　重点</small><h2>单时制与多时制</h2><div class="item"><h3>1. 单时制与多时制主要讨论什么？</h3><p>如何安排时间和任务，如何权衡日程与人际关系</p></div>
+<div class="item"><h3>2. 什么是单时制？</h3><p>一次做一件事，重视计划、守时和截止日期</p></div>
+<div class="item"><h3>3. 什么是多时制？</h3><p>同时处理多件事，日程灵活，人际关系优先</p></div>
 </article>
-<article><small>第 09 组　·　重点</small><h2>克拉克洪与斯特罗德贝克的价值取向理论</h2>
-<div class="item"><h3>1. 克拉克洪与斯特罗德贝克的价值取向理论是什么？</h3><p>各个社会都要面对一些<strong>共同的基本问题</strong>。不同文化对这些问题偏好的答案不同，由此形成不同的价值取向。</p></div>
-<div class="item"><h3>2. 价值取向理论包括哪五种取向？</h3><p>五种取向是<strong>人性取向、人与自然关系取向、时间取向、活动取向和社会关系取向</strong>。</p></div>
+<article><small>第 09 组　·　重点</small><h2>克拉克洪与斯特罗德贝克的价值取向理论</h2><div class="item"><h3>1. 克拉克洪与斯特罗德贝克的价值取向理论是什么？</h3><p>各文化对共同基本问题的不同回答，形成不同的价值取向</p></div>
+<div class="item"><h3>2. 克拉克洪与斯特罗德贝克提出了哪五种价值取向？</h3><p>人性取向、人与自然关系取向、时间取向、活动取向、社会关系取向</p></div>
 </article>
-<article><small>第 10 组</small><h2>跨文化交际与学科起源</h2>
-<div class="item"><h3>1. 什么是跨文化交际？</h3><p>跨文化交际是<strong>不同文化背景的人之间的交际</strong>，双方在感知方式和符号系统上的差异足以影响信息的表达和理解。</p></div>
-<div class="item"><h3>2. 跨文化交际研究的目的是什么？</h3><p>它旨在理解不同文化如何相互作用，以及<strong>文化差异怎样影响人与人之间的交流</strong>。</p></div>
-<div class="item"><h3>3. 跨文化交际学形成的重要标志是什么？</h3><p><strong>1959年</strong>，爱德华·霍尔出版了《无声的语言》。</p></div>
+<article><small>第 10 组</small><h2>跨文化交际与学科起源</h2><div class="item"><h3>1. 什么是跨文化交际？</h3><p>不同文化背景的人之间的交流</p></div>
+<div class="item"><h3>2. 跨文化交际研究的目的是什么？</h3><p>理解文化间的相互作用及文化差异对交际的影响</p></div>
+<div class="item"><h3>3. 跨文化交际学形成的重要标志是什么？</h3><p>1959年，爱德华·霍尔出版《无声的语言》</p></div>
 </article>
-<article><small>第 11 组</small><h2>文化的定义与构成</h2>
-<div class="item"><h3>1. 什么是文化？</h3><p>文化是一个群体长期积累并<strong>共同拥有</strong>的信念、习俗、价值观、行为方式、社会制度和交际模式的总和。</p></div>
-<div class="item"><h3>2. 文化如何传承？</h3><p>群体成员通过<strong>后天学习</strong>掌握本群体的文化，再把它传递给下一代。</p></div>
-<div class="item"><h3>3. 文化的四个构成要素是什么？</h3><p>文化的四个构成要素是<strong>历史、宗教、社会组织和语言</strong>。</p></div>
+<article><small>第 11 组</small><h2>文化的定义与构成</h2><div class="item"><h3>1. 什么是文化？</h3><p>群体共享的信念、习俗、价值观、行为方式、社会制度和交际模式的总和</p></div>
+<div class="item"><h3>2. 文化如何传承？</h3><p>后天习得、代际传递</p></div>
+<div class="item"><h3>3. 文化由哪四个要素构成？</h3><p>历史、宗教、社会组织、语言</p></div>
 </article>
-<article><small>第 12 组</small><h2>文化的五个特征</h2>
-<div class="item"><h3>1. 文化具有哪五个基本特征？</h3><p>文化具有<strong>习得性、动态性、普遍存在性、整体性和适应性</strong>。</p></div>
-<div class="item"><h3>2. 什么是文化的习得性？</h3><p>文化的习得性指人们通过<strong>后天学习和社会交往</strong>掌握文化。</p></div>
-<div class="item"><h3>3. 什么是文化的动态性？</h3><p>文化的动态性指文化会随着<strong>社会发展、环境变化和文化接触</strong>不断发生变化。</p></div>
-<div class="item"><h3>4. 什么是文化的普遍存在性？</h3><p>文化的普遍存在性指文化渗透在<strong>日常生活的各个方面</strong>，影响人的思想和行为。</p></div>
-<div class="item"><h3>5. 什么是文化的整体性？</h3><p>文化的整体性指文化的不同组成部分<strong>相互联系、相互影响</strong>，共同构成一个整体。</p></div>
-<div class="item"><h3>6. 什么是文化的适应性？</h3><p>文化的适应性指人们会<strong>调整原有的生活和交往方式</strong>，以适应新的环境。</p></div>
+<article><small>第 12 组</small><h2>文化的五个特征</h2><div class="item"><h3>1. 文化有哪五个基本特征？</h3><p>习得性、动态性、普遍存在性、整体性、适应性</p></div>
+<div class="item"><h3>2. 什么是文化的习得性？</h3><p>通过后天学习和社会交往获得</p></div>
+<div class="item"><h3>3. 什么是文化的动态性？</h3><p>随社会发展、环境变化和文化接触而改变</p></div>
+<div class="item"><h3>4. 什么是文化的普遍存在性？</h3><p>渗透于日常生活的各个方面</p></div>
+<div class="item"><h3>5. 什么是文化的整体性？</h3><p>各组成部分相互联系、相互影响</p></div>
+<div class="item"><h3>6. 什么是文化的适应性？</h3><p>调整生活和交往方式以适应环境变化</p></div>
 </article>
-<article><small>第 13 组</small><h2>文化认同</h2>
-<div class="item"><h3>1. 什么是文化认同？</h3><p>文化认同是个人对某种文化或族群的<strong>归属感</strong>，是自我认知的重要组成部分。</p></div>
-<div class="item"><h3>2. 文化认同是怎样形成的？</h3><p>个人在参与群体生活的过程中，逐渐<strong>学习并接受</strong>群体的语言、传统、信仰、思维方式和社会规范，从而形成文化认同。</p></div>
-<div class="item"><h3>3. 为什么说文化认同具有动态性？</h3><p>因为个人的文化认同会随着<strong>个人经历和社会环境</strong>的变化而改变。</p></div>
-<div class="item"><h3>4. 为什么说文化认同具有多层次性？</h3><p>因为同一个人可以<strong>同时认同多个文化群体</strong>，从不同层面认识自己的身份。</p></div>
+<article><small>第 13 组</small><h2>文化认同</h2><div class="item"><h3>1. 什么是文化认同？</h3><p>个人对某种文化或族群的归属感</p></div>
+<div class="item"><h3>2. 文化认同是怎样形成的？</h3><p>学习并接受群体的语言、传统、信仰、思维方式和社会规范</p></div>
+<div class="item"><h3>3. 为什么说文化认同具有动态性？</h3><p>随个人经历和社会环境变化而改变</p></div>
+<div class="item"><h3>4. 为什么说文化认同具有多层次性？</h3><p>同一个人可同时认同多个文化群体</p></div>
 </article>
-<article><small>第 14 组</small><h2>交际的定义与特征</h2>
-<div class="item"><h3>1. 什么是交际？</h3><p>交际是人们运用符号、相互作用并<strong>共同形成意义</strong>的过程。</p></div>
-<div class="item"><h3>2. 交际具有哪四个基本特征？</h3><p>交际具有<strong>动态性、符号性、互动性和语境性</strong>。</p></div>
-<div class="item"><h3>3. 什么是交际的动态性？</h3><p>交际是一个<strong>不断发展变化</strong>的过程，交流的内容和双方的理解会随交流的展开而变化。</p></div>
-<div class="item"><h3>4. 什么是交际的符号性？</h3><p>交际双方借助<strong>语言和非语言符号</strong>来表达和理解意义。</p></div>
-<div class="item"><h3>5. 什么是交际的互动性？</h3><p>交际双方相互影响，根据<strong>彼此的反馈</strong>调整自己的表达和理解。</p></div>
-<div class="item"><h3>6. 什么是交际的语境性？</h3><p>交际信息的含义受<strong>具体场合和人际关系</strong>影响，同一种表达在不同语境下可能有不同含义。</p></div>
+<article><small>第 14 组</small><h2>交际的定义与特征</h2><div class="item"><h3>1. 什么是交际？</h3><p>人们借助符号互动、共同形成意义的过程</p></div>
+<div class="item"><h3>2. 交际有哪四个基本特征？</h3><p>动态性、符号性、互动性、语境性</p></div>
+<div class="item"><h3>3. 什么是交际的动态性？</h3><p>交流内容和双方的理解不断变化</p></div>
+<div class="item"><h3>4. 什么是交际的符号性？</h3><p>借助语言和非语言符号传递意义</p></div>
+<div class="item"><h3>5. 什么是交际的互动性？</h3><p>双方根据彼此的反馈调整表达和理解</p></div>
+<div class="item"><h3>6. 什么是交际的语境性？</h3><p>同一信息的含义随场合和人际关系而变化</p></div>
 </article>
-<article><small>第 15 组</small><h2>文化价值观与文化冲击</h2>
-<div class="item"><h3>1. 什么是文化价值观？</h3><p>文化价值观是一个文化群体广泛认同的、关于<strong>什么值得追求、什么行为可取</strong>的一套观念。</p></div>
-<div class="item"><h3>2. 文化价值观有什么特点？</h3><p>文化价值观属于<strong>深层文化</strong>，通过后天学习获得，具有相对稳定性，也会随社会发展而变化。</p></div>
-<div class="item"><h3>3. 价值观怎样影响人的行为？</h3><p>价值观为人们<strong>作出选择、评价行为和解决冲突</strong>提供标准，实际行为未必完全符合这些标准。</p></div>
-<div class="item"><h3>4. 什么是文化冲击？</h3><p>文化冲击是人进入陌生文化环境后，因原有的价值观和行为规范受到挑战而产生的<strong>困惑、不安和不适应</strong>。</p></div>
+<article><small>第 15 组</small><h2>文化价值观与文化冲击</h2><div class="item"><h3>1. 什么是文化价值观？</h3><p>群体对什么值得追求、什么行为可取的共同判断</p></div>
+<div class="item"><h3>2. 文化价值观有什么特点？</h3><p>属于深层文化、后天习得、相对稳定、随社会发展而变化</p></div>
+<div class="item"><h3>3. 价值观怎样影响人的行为？</h3><p>为作出选择、评价行为和解决冲突提供标准</p></div>
+<div class="item"><h3>4. 什么是文化冲击？</h3><p>进入陌生文化后，因原有观念和规范受到挑战而产生的困惑、不安和不适应</p></div>
 </article>
-<article><small>第 16 组</small><h2>终极价值观与工具性价值观</h2>
-<div class="item"><h3>1. 什么是终极价值观？</h3><p>终极价值观是人们对值得追求的<strong>最终生活目标或理想状态</strong>的看法。</p></div>
-<div class="item"><h3>2. 什么是工具性价值观？</h3><p>工具性价值观是人们对值得提倡的<strong>行为方式、道德品质和能力</strong>的看法。</p></div>
+<article><small>第 16 组</small><h2>终极价值观与工具性价值观</h2><div class="item"><h3>1. 什么是终极价值观？</h3><p>对值得追求的最终目标或理想生活状态的看法</p></div>
+<div class="item"><h3>2. 什么是工具性价值观？</h3><p>对值得提倡的行为方式、道德品质和能力的看法</p></div>
 </article>
-<article><small>第 17 组</small><h2>人性与人与自然的关系</h2>
-<div class="item"><h3>1. 人性取向讨论什么问题？</h3><p>人性取向讨论<strong>人天生具有怎样的本性</strong>，它会影响人们对教育和道德约束作用的理解。</p></div>
-<div class="item"><h3>2. 人性取向有哪三种基本观点？</h3><p>三种观点分别是<strong>人性本恶、善恶混合、人性本善</strong>。</p></div>
-<div class="item"><h3>3. 人与自然关系取向有哪三种基本观点？</h3><p>三种观点分别是<strong>自然支配人、人与自然和谐相处、人支配自然</strong>。</p></div>
-<div class="item"><h3>4. “自然支配人”强调什么？</h3><p>它强调自然力量对人类生活的制约，认为人应当<strong>接受自然条件的限制</strong>。</p></div>
-<div class="item"><h3>5. “人与自然和谐相处”强调什么？</h3><p>它强调人应<strong>尊重和顺应自然规律</strong>，追求人与自然的协调。</p></div>
-<div class="item"><h3>6. “人支配自然”强调什么？</h3><p>它强调人能够<strong>主动改造和控制自然</strong>，使自然环境适应人的需要。</p></div>
+<article><small>第 17 组</small><h2>人性与人与自然的关系</h2><div class="item"><h3>1. 人性取向讨论什么问题？</h3><p>人性本善、本恶还是善恶兼有</p></div>
+<div class="item"><h3>2. 人性取向有哪三种基本观点？</h3><p>人性本恶、善恶混合、人性本善</p></div>
+<div class="item"><h3>3. 人与自然关系取向有哪三种基本观点？</h3><p>自然支配人、人与自然和谐相处、人支配自然</p></div>
+<div class="item"><h3>4. “自然支配人”强调什么？</h3><p>接受自然条件对人的制约</p></div>
+<div class="item"><h3>5. “人与自然和谐相处”强调什么？</h3><p>尊重和顺应自然规律</p></div>
+<div class="item"><h3>6. “人支配自然”强调什么？</h3><p>主动改造和控制自然</p></div>
 </article>
-<article><small>第 18 组</small><h2>过去、现在与未来取向</h2>
-<div class="item"><h3>1. 什么是时间取向？</h3><p>时间取向指人们安排生活和作出决定时，更看重<strong>过去、现在或未来</strong>中的哪一个阶段。</p></div>
-<div class="item"><h3>2. 过去取向有什么特点？</h3><p>过去取向重视<strong>历史、传统和长辈的经验</strong>，倾向于把时间看作循环往复的过程。</p></div>
-<div class="item"><h3>3. 现在取向有什么特点？</h3><p>现在取向重视<strong>当下的感受和体验</strong>，强调顺其自然、享受眼前的生活。</p></div>
-<div class="item"><h3>4. 未来取向有什么特点？</h3><p>未来取向重视<strong>计划和长远收益</strong>，倾向于把时间看成从过去走向未来的直线，相信今天的行动能改变将来。</p></div>
-<div class="item"><h3>5. 时间取向与单时制、多时制有什么区别？</h3><p>时间取向讨论人们<strong>看重哪个时间阶段</strong>，单时制与多时制讨论人们如何安排时间和任务。</p></div>
+<article><small>第 18 组</small><h2>过去、现在与未来取向</h2><div class="item"><h3>1. 什么是时间取向？</h3><p>作决定时对过去、现在、未来的重视程度</p></div>
+<div class="item"><h3>2. 过去取向有什么特点？</h3><p>重视历史、传统和长辈经验，认为时间循环往复</p></div>
+<div class="item"><h3>3. 现在取向有什么特点？</h3><p>重视当下感受，顺其自然，享受眼前生活</p></div>
+<div class="item"><h3>4. 未来取向有什么特点？</h3><p>重计划和长远收益，认为时间线性发展、未来可改变</p></div>
+<div class="item"><h3>5. 时间取向与单时制、多时制有什么区别？</h3><p>前者关注哪个时间阶段更重要，后者关注如何安排时间和任务</p></div>
 </article>
-<article><small>第 19 组</small><h2>活动取向</h2>
-<div class="item"><h3>1. 什么是活动取向？</h3><p>活动取向讨论人们认为什么样的生活和活动最有价值，分为<strong>存在、自我发展和行动</strong>三种取向。</p></div>
-<div class="item"><h3>2. 什么是存在取向？</h3><p>存在取向重视<strong>顺其自然、接纳现状</strong>，有时还带有相信命运的倾向。</p></div>
-<div class="item"><h3>3. 什么是自我发展取向？</h3><p>自我发展取向强调<strong>内在成长和自我完善</strong>，追求人格的完整与和谐。</p></div>
-<div class="item"><h3>4. 什么是行动取向？</h3><p>行动取向强调<strong>主动改变现状、完成任务和取得成果</strong>，也重视能够促成行动的思维活动。</p></div>
+<article><small>第 19 组</small><h2>活动取向</h2><div class="item"><h3>1. 按对生活方式的价值判断，活动取向分哪三类？</h3><p>存在取向、自我发展取向、行动取向</p></div>
+<div class="item"><h3>2. 什么是存在取向？</h3><p>顺其自然、接纳现状</p></div>
+<div class="item"><h3>3. 什么是自我发展取向？</h3><p>内在成长、自我完善、人格和谐</p></div>
+<div class="item"><h3>4. 什么是行动取向？</h3><p>主动改变现状、完成任务、取得成果</p></div>
 </article>
-<article><small>第 20 组</small><h2>社会关系取向</h2>
-<div class="item"><h3>1. 什么是社会关系取向？</h3><p>社会关系取向讨论个人应如何与他人相处、如何作出决定，分为<strong>等级、群体和个人</strong>三种取向。</p></div>
-<div class="item"><h3>2. 什么是等级取向？</h3><p>等级取向重视<strong>身份、辈分和权威</strong>，个人在等级体系中的位置影响他与他人相处的方式。</p></div>
-<div class="item"><h3>3. 什么是群体取向？</h3><p>群体取向重视成员之间的<strong>忠诚与合作</strong>，倾向于通过协商达成共识。</p></div>
-<div class="item"><h3>4. 什么是个人取向？</h3><p>个人取向重视<strong>自主和独立</strong>，鼓励个人自己作出选择并为自己的行为负责。</p></div>
+<article><small>第 20 组</small><h2>社会关系取向</h2><div class="item"><h3>1. 按人际交往与决策的方式，社会关系取向分哪三类？</h3><p>等级取向、群体取向、个人取向</p></div>
+<div class="item"><h3>2. 什么是等级取向？</h3><p>按身份、辈分和权威确定人际关系</p></div>
+<div class="item"><h3>3. 什么是群体取向？</h3><p>重视群体忠诚与合作，通过协商达成共识</p></div>
+<div class="item"><h3>4. 什么是个人取向？</h3><p>自主决策，独立承担责任</p></div>
 </article>
-<article><small>第 21 组</small><h2>面子与面子行为</h2>
-<div class="item"><h3>1. 什么是面子？</h3><p>面子是个人希望向他人展示并得到他人认可的<strong>公众自我形象</strong>。</p></div>
-<div class="item"><h3>2. 什么是面子行为？</h3><p>面子行为是人们在交际中<strong>建立、维护或威胁</strong>自己或他人公众形象的行为。</p></div>
-<div class="item"><h3>3. 不同文化的面子行为为什么会有差异？</h3><p>不同文化的<strong>价值观</strong>不同，人们所重视的公众形象和维护尊严的方式也会有所不同。</p></div>
+<article><small>第 21 组</small><h2>面子与面子行为</h2><div class="item"><h3>1. 什么是面子？</h3><p>个人希望向他人展示并得到认可的公众自我形象</p></div>
+<div class="item"><h3>2. 什么是面子行为？</h3><p>建立、维护或威胁自己或他人公众形象的行为</p></div>
+<div class="item"><h3>3. 不同文化的面子行为为什么会有差异？</h3><p>价值观不同，对公众形象和维护尊严的要求不同</p></div>
 </article>
-<article><small>第 22 组</small><h2>方言、皮钦语与通用语</h2>
-<div class="item"><h3>1. 什么是方言？</h3><p>方言是<strong>某一地区或群体</strong>特有的语言变体。</p></div>
-<div class="item"><h3>2. 什么是皮钦语？</h3><p>皮钦语是母语不同的人为了有限的交际目的，将<strong>不同语言的成分结合</strong>而形成的接触语。</p></div>
-<div class="item"><h3>3. 什么是通用语？</h3><p>通用语是母语不同的群体为了相互沟通而<strong>共同使用的语言</strong>。</p></div>
-<div class="item"><h3>4. 皮钦语和通用语的概念有什么区别？</h3><p>皮钦语强调语言的<strong>形成方式</strong>，通用语强调语言在不同群体之间发挥的交际作用。</p></div>
+<article><small>第 22 组</small><h2>方言、皮钦语与通用语</h2><div class="item"><h3>1. 什么是方言？</h3><p>某一地区或群体特有的语言变体</p></div>
+<div class="item"><h3>2. 什么是皮钦语？</h3><p>母语不同的人为特定交际需要，混合多种语言成分形成的接触语</p></div>
+<div class="item"><h3>3. 什么是通用语？</h3><p>不同母语群体之间共同使用的交际语言</p></div>
+<div class="item"><h3>4. 皮钦语和通用语有什么区别？</h3><p>前者看形成方式，后者看交际功能</p></div>
 </article>
-<article><small>第 23 组</small><h2>暗语、专业术语与俚语</h2>
-<div class="item"><h3>1. 什么是暗语？</h3><p>暗语是<strong>特定群体、组织或职业内部</strong>使用的特殊词汇，群体以外的人往往不容易理解。</p></div>
-<div class="item"><h3>2. 什么是专业术语？</h3><p>专业术语是为满足特定专业的需要而形成的专门词汇，用来<strong>准确表达专业概念</strong>。</p></div>
-<div class="item"><h3>3. 什么是俚语？</h3><p>俚语是多用于<strong>非正式场合</strong>的非标准词语，常带有地域或群体色彩，能够体现说话者的群体身份。</p></div>
+<article><small>第 23 组</small><h2>暗语、专业术语与俚语</h2><div class="item"><h3>1. 什么是暗语？</h3><p>群体内部使用、外人难懂的特殊词汇</p></div>
+<div class="item"><h3>2. 什么是专业术语？</h3><p>准确表达专业概念的专门词汇</p></div>
+<div class="item"><h3>3. 什么是俚语？</h3><p>非正式场合使用、带有地域或群体色彩的非标准词语</p></div>
 </article>
-<article><small>第 24 组</small><h2>交谈禁忌与委婉语</h2>
-<div class="item"><h3>1. 什么是交谈禁忌？</h3><p>交谈禁忌是受文化传统或社会习俗影响，人们认为在特定关系或场合下<strong>不宜谈论的话题或不宜使用的表达</strong>。</p></div>
-<div class="item"><h3>2. 什么是委婉语？</h3><p>委婉语是用<strong>温和、间接的说法</strong>替代可能令人不安或受到冒犯的直白表达。</p></div>
-<div class="item"><h3>3. 交谈禁忌与委婉语有什么联系？</h3><p>交谈禁忌涉及哪些内容和说法应当避开。需要提及敏感内容时，委婉语可以<strong>减少冒犯、照顾对方感受</strong>。</p></div>
+<article><small>第 24 组</small><h2>交谈禁忌与委婉语</h2><div class="item"><h3>1. 什么是交谈禁忌？</h3><p>特定文化或场合中不宜谈论的话题或不宜使用的表达</p></div>
+<div class="item"><h3>2. 什么是委婉语？</h3><p>用温和、间接的说法替代易引起不适或冒犯的表达</p></div>
+<div class="item"><h3>3. 交谈禁忌与委婉语有什么联系？</h3><p>用委婉语间接表达禁忌内容，减少冒犯</p></div>
 </article>
-<article><small>第 25 组</small><h2>非言语交际</h2>
-<div class="item"><h3>1. 什么是非言语交际？</h3><p>非言语交际指人们在一定语境中，利用<strong>词义以外的线索</strong>传递和理解信息的过程。</p></div>
-<div class="item"><h3>2. 非言语交际与言语交际可以怎样配合？</h3><p>非言语行为既可以<strong>独立传递信息</strong>，也可以与言语行为结合，共同表达意义。</p></div>
-<div class="item"><h3>3. 非言语信息按来源可以分为哪两类？</h3><p>一类来自<strong>交际者自身的行为</strong>，另一类来自交际者对环境中空间和时间的使用。</p></div>
-<div class="item"><h3>4. 非言语交际主要包括哪些形式？</h3><p>主要包括<strong>身体语言、触觉交际、副语言、空间语言和时间语言</strong>。</p></div>
+<article><small>第 25 组</small><h2>非言语交际</h2><div class="item"><h3>1. 什么是非言语交际？</h3><p>借助词义以外的线索传递和理解信息</p></div>
+<div class="item"><h3>2. 非言语交际与言语交际有什么关系？</h3><p>独立传递信息，或与言语配合表达意义</p></div>
+<div class="item"><h3>3. 非言语信息按来源可以分为哪两类？</h3><p>交际者自身的行为、对空间和时间的运用</p></div>
+<div class="item"><h3>4. 非言语交际主要包括哪些形式？</h3><p>身体语言、触觉交际、副语言、空间语言、时间语言</p></div>
 </article>
-<article><small>第 26 组</small><h2>身体语言与面部表情</h2>
-<div class="item"><h3>1. 什么是身体语言？</h3><p>身体语言是通过<strong>局部或整个身体的动作</strong>传递信息的方式，主要包括姿势、手势、面部表情和目光接触。</p></div>
-<div class="item"><h3>2. 什么是身势学？</h3><p>身势学研究人们如何通过<strong>身体动作</strong>传递信息。</p></div>
-<div class="item"><h3>3. 课件列出的六种普遍性面部表情是什么？</h3><p>六种基本表情是<strong>快乐、悲伤、恐惧、愤怒、厌恶和惊讶</strong>。</p></div>
-<div class="item"><h3>4. 面部表情具有普遍性，为什么仍有文化差异？</h3><p>不同文化中的人可以辨认相同的基本表情，但表达情绪的<strong>时机与强度</strong>可能不同。</p></div>
+<article><small>第 26 组</small><h2>身体语言与面部表情</h2><div class="item"><h3>1. 身体语言主要有哪些形式？</h3><p>姿势、手势、面部表情、目光接触</p></div>
+<div class="item"><h3>2. 什么是身势学？</h3><p>研究身体动作如何传递信息的学科</p></div>
+<div class="item"><h3>3. 六种普遍性面部表情是什么？</h3><p>快乐、悲伤、恐惧、愤怒、厌恶、惊讶</p></div>
+<div class="item"><h3>4. 面部表情的文化差异体现在哪些方面？</h3><p>表达情绪的时机和强度因文化而异</p></div>
 </article>
-<article><small>第 27 组</small><h2>目光接触与身体接触</h2>
-<div class="item"><h3>1. 目光接触为什么可能引起跨文化误解？</h3><p>不同文化对<strong>注视的时长和方式</strong>有不同规范，同一种目光行为可能传达不同的态度。</p></div>
-<div class="item"><h3>2. 什么是触觉交际？</h3><p>触觉交际是通过<strong>身体接触</strong>传递态度、情感和关系亲疏等信息的方式。</p></div>
-<div class="item"><h3>3. 接触型和低接触型文化有什么区别？</h3><p>接触型文化较常通过身体接触表示亲近，低接触型文化更重视<strong>身体界限</strong>，身体接触相对较少。</p></div>
+<article><small>第 27 组</small><h2>目光接触与身体接触</h2><div class="item"><h3>1. 目光接触为什么可能引起跨文化误解？</h3><p>不同文化对注视的时长和方式有不同规范</p></div>
+<div class="item"><h3>2. 什么是触觉交际？</h3><p>通过身体接触传递态度、情感和关系亲疏</p></div>
+<div class="item"><h3>3. 接触型和低接触型文化有什么区别？</h3><p>前者常以接触表示亲近，后者接触较少、更重身体界限</p></div>
 </article>
-<article><small>第 28 组</small><h2>副语言</h2>
-<div class="item"><h3>1. 什么是副语言？</h3><p>副语言是说话时借助<strong>词义之外的声音线索</strong>表达情绪、态度和意图的方式。</p></div>
-<div class="item"><h3>2. 副语言包括哪三类声音表现？</h3><p>副语言包括<strong>声音表现、声音特质和独立语声</strong>。</p></div>
-<div class="item"><h3>3. 副语言中的声音特质包括哪些方面？</h3><p>声音特质包括<strong>音量、音高、节奏、语速、重音、共鸣和语气</strong>。</p></div>
-<div class="item"><h3>4. 副语言有声音，为什么仍属于非言语交际？</h3><p>因为副语言传递的信息来自<strong>声音的特点</strong>，即使词句相同，说话方式也能改变听者的理解。</p></div>
+<article><small>第 28 组</small><h2>副语言</h2><div class="item"><h3>1. 什么是副语言？</h3><p>借助词义之外的声音线索传达情绪、态度和意图</p></div>
+<div class="item"><h3>2. 副语言分为哪三类？</h3><p>声音表现、声音特质、独立语声</p></div>
+<div class="item"><h3>3. 声音特质包括哪些方面？</h3><p>音量、音高、节奏、语速、重音、共鸣、语气</p></div>
+<div class="item"><h3>4. 副语言有声音，为什么仍属于非言语交际？</h3><p>意义来自声音特征而非词义</p></div>
 </article>
-<article><small>第 29 组</small><h2>沉默</h2>
-<div class="item"><h3>1. 沉默的交际含义由什么决定？</h3><p>沉默的含义取决于<strong>双方关系、谈话内容和具体情境</strong>，需要结合文化背景来理解。</p></div>
-<div class="item"><h3>2. 高语境交际中，人们怎样理解沉默？</h3><p>人们较能借助<strong>共同背景</strong>理解沉默，沉默可能传达思考、尊重、保留意见或默契。</p></div>
-<div class="item"><h3>3. 低语境交际中，人们怎样理解沉默？</h3><p>人们更期待<strong>明确的语言反馈</strong>，较长的沉默容易让人觉得交流受阻，因而倾向于主动接话。</p></div>
+<article><small>第 29 组</small><h2>沉默</h2><div class="item"><h3>1. 哪些因素决定沉默的含义？</h3><p>双方关系、谈话内容、具体情境、文化背景</p></div>
+<div class="item"><h3>2. 高语境交际中，人们怎样理解沉默？</h3><p>借助共同背景理解沉默，可表示思考、尊重、保留意见或默契</p></div>
+<div class="item"><h3>3. 低语境交际中，人们怎样理解沉默？</h3><p>期待明确的语言反馈，容易把长时间沉默视为交流受阻</p></div>
 </article>
-<article><small>第 30 组</small><h2>空间语言与四种人际距离</h2>
-<div class="item"><h3>1. 什么是空间语言？</h3><p>空间语言是人们通过<strong>安排和使用物理空间</strong>传递交际信息的方式。</p></div>
-<div class="item"><h3>2. 霍尔把人际距离由近到远分为哪四类？</h3><p>霍尔以美国人的交往习惯为基础，依次划分出<strong>亲密距离、个人距离、社交距离和公众距离</strong>。</p></div>
-<div class="item"><h3>3. 霍尔划分的亲密距离是多少？</h3><p>亲密距离为<strong>0至18英寸</strong>，约为0至46厘米。</p></div>
-<div class="item"><h3>4. 霍尔划分的个人距离是多少？</h3><p>个人距离为<strong>18英寸至4英尺</strong>，约为46厘米至1.22米。</p></div>
-<div class="item"><h3>5. 霍尔划分的社交距离是多少？</h3><p>社交距离为<strong>4至12英尺</strong>，约为1.22至3.66米。</p></div>
-<div class="item"><h3>6. 霍尔划分的公众距离是多少？</h3><p>公众距离为<strong>12至25英尺</strong>，约为3.66至7.62米。</p></div>
+<article><small>第 30 组</small><h2>空间语言与四种人际距离</h2><div class="item"><h3>1. 什么是空间语言？</h3><p>通过空间的安排和使用传递信息</p></div>
+<div class="item"><h3>2. 霍尔把人际距离由近到远分为哪四类？</h3><p>亲密距离、个人距离、社交距离、公众距离</p></div>
+<div class="item"><h3>3. 霍尔划分的亲密距离是多少？</h3><p>0至18英寸</p></div>
+<div class="item"><h3>4. 霍尔划分的个人距离是多少？</h3><p>18英寸至4英尺</p></div>
+<div class="item"><h3>5. 霍尔划分的社交距离是多少？</h3><p>4至12英尺</p></div>
+<div class="item"><h3>6. 霍尔划分的公众距离是多少？</h3><p>12至25英尺</p></div>
 </article>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+</div><main id="app" hidden>
+<nav class="mode-tabs" aria-label="分点背诵">
+<a class="return-site" href="./#cards" aria-label="返回习思毛概"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><div class="page-name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg>跨文化交际</div>
+<a class="full-link" href="intercultural.html?v=ic110">完整版</a><button id="tips" aria-controls="hint" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.8 16C8.8 13.5 5 12.6 5 8.2a7 7 0 0 1 14 0c0 4.4-3.8 5.3-3.8 7.8zM9 19h6m-5 3h4"/></svg><span id="tipslabel">提示</span></button>
+<button id="catalog" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.8M3 12h.8M3 18h.8"/></svg>目录</button>
+</nav>
+<div id="recite-root">
+<header class="header"><h1>分点背诵</h1><nav class="switch" id="tabs" aria-label="复习范围">
+<button data-set="unit">分组背</button><button data-set="core">重点</button><button data-set="all">全部</button><button data-set="again">再背</button><button data-set="mark">收藏</button></nav></header>
+<details class="study-tools" id="filter"><summary id="filter-label">复习设置</summary>
+<div class="tools">
+<div class="filter-row"><label>主题<select id="topic"></select></label><label>复习范围<select id="scope"></select></label></div>
+<div id="currentgroup"></div>
+<div id="summary"></div>
+<div class="tool-actions" id="tool-actions"><button id="prev">上一张</button><button id="next">下一张</button><button id="learned">已掌握</button><button id="unlearned">未掌握</button><button id="star">收藏</button></div>
+<div id="statsrow"><span id="local"></span><button id="print">打印全部问答</button></div>
+</div></details>
+<div class="toolbar" id="meter">
+<label id="unitpicker"><span id="groupnum"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg><select id="units" aria-label="选择背诵主题"></select></label>
+<span id="count" role="status"></span></div>
+<div class="carousel" id="carousel">
+<article class="card front simple" id="card">
+<div class="recall">
+<button class="flip-card" id="flip" aria-controls="answer" aria-expanded="false">
+<span class="prompt" id="question"></span>
+<span class="keyword-box" id="hint" hidden></span>
+<span class="answer" id="answer" hidden><span class="keyword-box"><span id="cues" class="answer-text"></span></span></span>
+</button>
+<div id="ratebox" hidden><button id="again">未掌握</button><button id="known">已掌握</button></div>
+</div></article>
+<div class="peek" id="peek" aria-hidden="true" hidden></div>
 </div>
-<main id="app" hidden>
-<header>
-<a class="return-site" href="./?v=ic30#cards" aria-label="返回习思毛概"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M12 4L6 10L12 16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>习思毛概</a>
-<div class="brand"><svg width="35" height="35" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#155240"/><g fill="none" stroke="#fffef4" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 11.8Q14 10.5 20 15Q26 10.5 32.5 11.8V28Q26 26.5 20 30.5Q14 26.5 7.5 28Z"/><path d="M20 15V30"/></g><path d="M25 8.8V21l2.5-2 2.5 2V8.8Z" fill="#efcb84"/></svg><div><h1>跨文化交际</h1><span>中文理论小卡</span></div></div>
-<button id="catalog" class="plain" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5h11M7 10h11M7 15h11M2 5h.8M2 10h.8M2 15h.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>目录</button>
-</header>
-<nav class="versions" aria-label="背诵模式"><a href="intercultural.html?v=ic110">完整版<small>30 张</small></a><a href="intercultural-points.html?v=ic110" aria-current="page">分点背诵<small>110 张</small></a></nav>
-<nav id="tabs" aria-label="背诵范围"><button data-set="unit"></button><button data-set="core"></button><button data-set="all"></button><button data-set="again"></button><button data-set="mark"></button></nav><div id="unitbar"><label for="units">选组</label><select id="units" aria-label="选择背诵主题"></select></div>
-<div id="meter"><span id="num"></span><div class="bar" aria-hidden="true"><div id="fill"></div></div><span id="stat"></span></div>
-<section id="study" aria-label="当前卡片">
-<article id="card">
-<div class="labelrow"><span id="chapter"></span><span id="state"></span><button id="bookmark" aria-label="收藏本张" title="收藏本张"><svg width="19" height="22" viewBox="0 0 20 24" aria-hidden="true"><path d="M3 3.9Q3 2 5 2H15Q17 2 17 3.9V22L10 17L3 22Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/></svg></button></div>
-<div id="middle">
-<div id="question">
-<div class="qcap" aria-hidden="true"><i></i>试着用一句话回答</div>
-<h2 id="q" tabindex="-1"></h2>
-<div id="helper"><button id="tips" aria-controls="hint" aria-expanded="false">看提示</button><p id="hint" hidden></p></div>
-</div>
-<div id="back" hidden>
-<div class="answerbar"><h3>背诵答案</h3><button id="hide">收起答案 ↑</button></div>
-<div id="answer"></div>
-
-</div>
-</div>
-<div id="detailfoot">先试着说一遍，再翻面核对。</div>
-</article>
-</section>
 <section id="result" hidden></section>
-<div id="dock">
-<button id="prev" aria-label="上一张" title="上一张"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M12 4L6 10L12 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button>
-<button id="flip" class="primary">显示答案</button>
-<button id="again" hidden>再背一次</button>
-<button id="known" class="primary" hidden>已掌握</button>
-<button id="next" aria-label="下一张" title="下一张"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M8 4L14 10L8 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></button>
-</div>
-<footer><p id="local">进度保存在当前浏览器</p><button id="print">打印全部问答</button></footer>
-<div id="announce" role="status" aria-live="polite"></div>
-</main>
-<dialog id="menu" aria-labelledby="mtitle">
-<div class="drawer">
+<div class="primary-dock" id="actions"><button class="previous-action" id="previous-action" aria-label="上一张" title="上一张">‹</button><button id="study-action" aria-controls="answer">显示答案</button><button class="star-action" id="star-action" aria-pressed="false" aria-label="收藏" title="收藏">☆</button></div>
+</div></main>
+<dialog id="menu" aria-labelledby="mtitle"><div class="drawer">
 <div class="mhead"><h2 id="mtitle">全部问题</h2><button id="close">关闭</button></div>
-<input id="find" type="search" placeholder="搜索问题或答案" aria-label="搜索问题或答案">
-<div id="chapnav" aria-label="按章节筛选"></div>
-<div id="list"></div>
-<div class="mfoot">按原来的 30 个主题拆分。前 9 组是建议优先复习的内容。</div>
-</div>
-</dialog>
-<script id="source" type="application/json">[[2,"霍夫斯泰德的文化维度理论是什么？","价…","它通过比较不同社会的**价值取向**，解释人们在观念和行为上为什么会有文化差异。",0],[2,"课件中的霍夫斯泰德理论包括哪五个维度？","个…、权…、不…、男…、长…","五个维度是**个人主义与集体主义、权力距离、不确定性规避、男性化与女性化、长期取向与短期取向**。",0],[2,"个人主义与集体主义这一维度考察什么？","个…与群…，谁优先？","它考察个人与群体的关系，尤其是两者的目标发生冲突时，**哪一方的目标优先**。",1],[2,"什么是个人主义？","独…、个…","个人主义强调**独立自主和个人成就**，重视个人选择与竞争，主张个人对自己和直系亲属负责。",1],[2,"什么是集体主义？","群…、共…","集体主义强调**群体归属和共同利益**，重视忠诚、合作与和谐，群体成员相互照顾、彼此依赖。",1],[2,"什么是权力距离？","权力较…的成员　·　预…与接…","权力距离指一个社会或组织中，**权力较小的成员**在多大程度上预期并接受权力分配不平等。",2],[2,"高权力距离文化有什么特点？","等…　·　服…","人们较容易接受**等级差异**，强调服从权威，倾向于由权力较大的人作决定。",2],[2,"低权力距离文化有什么特点？","平…　·　参…","人们强调**平等与参与**，把等级看作分工的需要，鼓励成员表达不同意见。",2],[2,"什么是不确定性规避？","未…、模…　·　不…或威…","不确定性规避指人们面对未知、模糊或缺少明确规则的情境时，**感到不安或受到威胁的程度**。",3],[2,"高不确定性规避文化有什么特点？","容忍度…　·　规…","人们对模糊情境的**容忍度较低**，倾向于用明确的计划、规则和程序减少不确定性。",3],[2,"低不确定性规避文化有什么特点？","容忍度…　·　变…","人们对模糊情境的**容忍度较高**，更能接受变化和不同意见，也更愿意尝试新方法。",3],[2,"文化的男性化与女性化衡量什么？","社会推崇的价…","这一维度衡量一个社会**更推崇哪些价值**，与人口中的男女比例无关。",4],[2,"男性化文化重视什么？","竞…、抱…、成…、物…","男性化文化重视**竞争、抱负、成就和物质回报**，对社会性别角色的划分也较明确。",4],[2,"女性化文化重视什么？","关…、谦…、合…、生…","女性化文化重视**关怀、谦逊、合作和生活质量**，对社会性别角色的要求也更灵活。",4],[2,"长期取向和短期取向这一维度考察什么？","未…与当…","它考察人们如何权衡**未来回报**与传统及当前的社会义务。",5],[2,"什么是长期取向？","节…、储…、坚…","长期取向着眼于未来，重视**节俭、储蓄和坚持**，愿意为长远目标付出当下的努力。",5],[2,"什么是短期取向？","传…、社会义…","短期取向重视**传统和当前的社会义务**，强调个人的稳定性、维护面子和礼尚往来。",5],[3,"霍尔依据什么区分高语境和低语境交际？","共…　·　情…","区分的依据是理解信息时，对**共同背景和具体情境**的依赖程度。",6],[3,"什么是高语境交际？","共…、彼…、具…","高语境交际中，大部分信息要从**共同经验、彼此关系和具体情境**中理解，语言表达往往比较含蓄。",6],[3,"什么是低语境交际？","语…　·　符…","低语境交际中，大部分信息由**明确的语言和符号**直接传达，听者较少需要借助背景推断。",6],[3,"同一种文化中可以同时存在高语境和低语境交际吗？","连…","可以。高低语境是**连续的程度差异**，同一种文化中可以同时出现两种交际方式。",6],[4,"霍尔的单时制与多时制理论主要讨论什么？","时…、任…、人际关…","它讨论人们如何**安排时间、组织任务**，以及怎样权衡日程安排和人际关系。",7],[4,"什么是单时制？","一…　·　计…","单时制把时间划分为连续的时段，倾向于**一次专心做一件事**，重视计划、守时和截止日期。",7],[4,"什么是多时制？","同…　·　灵…","多时制允许**同时处理多件事**，时间安排可随人际需要灵活调整，往往把人际关系放在日程之前。",7],[2,"克拉克洪与斯特罗德贝克的价值取向理论是什么？","共同的问…　·　不同的答…","各个社会都要面对一些**共同的基本问题**。不同文化对这些问题偏好的答案不同，由此形成不同的价值取向。",8],[2,"价值取向理论包括哪五种取向？","人性…、人与…、时…、活…、社…","五种取向是**人性取向、人与自然关系取向、时间取向、活动取向和社会关系取向**。",8],[1,"什么是跨文化交际？","不同的文…　·　信息的表…与理…","跨文化交际是**不同文化背景的人之间的交际**，双方在感知方式和符号系统上的差异足以影响信息的表达和理解。",9],[1,"跨文化交际研究的目的是什么？","文化差…　·　交…","它旨在理解不同文化如何相互作用，以及**文化差异怎样影响人与人之间的交流**。",9],[1,"跨文化交际学形成的重要标志是什么？","19＿＿ 年　·　霍…　·　《无…》","**1959年**，爱德华·霍尔出版了《无声的语言》。",9],[1,"什么是文化？","群体长期积…　·　共…","文化是一个群体长期积累并**共同拥有**的信念、习俗、价值观、行为方式、社会制度和交际模式的总和。",10],[1,"文化如何传承？","后…　·　传…","群体成员通过**后天学习**掌握本群体的文化，再把它传递给下一代。",10],[1,"文化的四个构成要素是什么？","历…、宗…、社…、语…","文化的四个构成要素是**历史、宗教、社会组织和语言**。",10],[1,"文化具有哪五个基本特征？","习…、动…、普…、整…、适…","文化具有**习得性、动态性、普遍存在性、整体性和适应性**。",11],[1,"什么是文化的习得性？","后…　·　社…","文化的习得性指人们通过**后天学习和社会交往**掌握文化。",11],[1,"什么是文化的动态性？","社…、环…、文…","文化的动态性指文化会随着**社会发展、环境变化和文化接触**不断发生变化。",11],[1,"什么是文化的普遍存在性？","日常生…","文化的普遍存在性指文化渗透在**日常生活的各个方面**，影响人的思想和行为。",11],[1,"什么是文化的整体性？","相互联…　·　相互影…","文化的整体性指文化的不同组成部分**相互联系、相互影响**，共同构成一个整体。",11],[1,"什么是文化的适应性？","调…　·　适…","文化的适应性指人们会**调整原有的生活和交往方式**，以适应新的环境。",11],[1,"什么是文化认同？","归…","文化认同是个人对某种文化或族群的**归属感**，是自我认知的重要组成部分。",12],[1,"文化认同是怎样形成的？","学…　·　接…","个人在参与群体生活的过程中，逐渐**学习并接受**群体的语言、传统、信仰、思维方式和社会规范，从而形成文化认同。",12],[1,"为什么说文化认同具有动态性？","个人经…　·　社会环…","因为个人的文化认同会随着**个人经历和社会环境**的变化而改变。",12],[1,"为什么说文化认同具有多层次性？","同…　·　多…","因为同一个人可以**同时认同多个文化群体**，从不同层面认识自己的身份。",12],[1,"什么是交际？","符…　·　共同形成意…","交际是人们运用符号、相互作用并**共同形成意义**的过程。",13],[1,"交际具有哪四个基本特征？","动…、符…、互…、语…","交际具有**动态性、符号性、互动性和语境性**。",13],[1,"什么是交际的动态性？","不断发…","交际是一个**不断发展变化**的过程，交流的内容和双方的理解会随交流的展开而变化。",13],[1,"什么是交际的符号性？","语…　·　非…","交际双方借助**语言和非语言符号**来表达和理解意义。",13],[1,"什么是交际的互动性？","反…","交际双方相互影响，根据**彼此的反馈**调整自己的表达和理解。",13],[1,"什么是交际的语境性？","场…　·　关…","交际信息的含义受**具体场合和人际关系**影响，同一种表达在不同语境下可能有不同含义。",13],[2,"什么是文化价值观？","什么值得…　·　什么行为…","文化价值观是一个文化群体广泛认同的、关于**什么值得追求、什么行为可取**的一套观念。",14],[2,"文化价值观有什么特点？","深…　·　习…　·　稳…　·　变…","文化价值观属于**深层文化**，通过后天学习获得，具有相对稳定性，也会随社会发展而变化。",14],[2,"价值观怎样影响人的行为？","选…、评…、解…","价值观为人们**作出选择、评价行为和解决冲突**提供标准，实际行为未必完全符合这些标准。",14],[2,"什么是文化冲击？","困…、不安…、不适…","文化冲击是人进入陌生文化环境后，因原有的价值观和行为规范受到挑战而产生的**困惑、不安和不适应**。",14],[2,"什么是终极价值观？","最终目…　·　理想状…","终极价值观是人们对值得追求的**最终生活目标或理想状态**的看法。",15],[2,"什么是工具性价值观？","行…、道…、能…","工具性价值观是人们对值得提倡的**行为方式、道德品质和能力**的看法。",15],[2,"人性取向讨论什么问题？","天生的本…","人性取向讨论**人天生具有怎样的本性**，它会影响人们对教育和道德约束作用的理解。",16],[2,"人性取向有哪三种基本观点？","本…、混…、本…","三种观点分别是**人性本恶、善恶混合、人性本善**。",16],[2,"人与自然关系取向有哪三种基本观点？","自然支…、人与自然和…、人支…","三种观点分别是**自然支配人、人与自然和谐相处、人支配自然**。",16],[2,"“自然支配人”强调什么？","接…　·　限…","它强调自然力量对人类生活的制约，认为人应当**接受自然条件的限制**。",16],[2,"“人与自然和谐相处”强调什么？","尊…　·　顺…","它强调人应**尊重和顺应自然规律**，追求人与自然的协调。",16],[2,"“人支配自然”强调什么？","改…　·　控…","它强调人能够**主动改造和控制自然**，使自然环境适应人的需要。",16],[2,"什么是时间取向？","过…、现…、未…","时间取向指人们安排生活和作出决定时，更看重**过去、现在或未来**中的哪一个阶段。",17],[2,"过去取向有什么特点？","历…、传…、长…","过去取向重视**历史、传统和长辈的经验**，倾向于把时间看作循环往复的过程。",17],[2,"现在取向有什么特点？","感…　·　体…","现在取向重视**当下的感受和体验**，强调顺其自然、享受眼前的生活。",17],[2,"未来取向有什么特点？","计…　·　长…","未来取向重视**计划和长远收益**，倾向于把时间看成从过去走向未来的直线，相信今天的行动能改变将来。",17],[2,"时间取向与单时制、多时制有什么区别？","时间阶…　·　时间安…","时间取向讨论人们**看重哪个时间阶段**，单时制与多时制讨论人们如何安排时间和任务。",17],[2,"什么是活动取向？","存…、自…、行…","活动取向讨论人们认为什么样的生活和活动最有价值，分为**存在、自我发展和行动**三种取向。",18],[2,"什么是存在取向？","顺…　·　接…","存在取向重视**顺其自然、接纳现状**，有时还带有相信命运的倾向。",18],[2,"什么是自我发展取向？","内…　·　自…","自我发展取向强调**内在成长和自我完善**，追求人格的完整与和谐。",18],[2,"什么是行动取向？","改…、完…、取…","行动取向强调**主动改变现状、完成任务和取得成果**，也重视能够促成行动的思维活动。",18],[2,"什么是社会关系取向？","等…、群…、个…","社会关系取向讨论个人应如何与他人相处、如何作出决定，分为**等级、群体和个人**三种取向。",19],[2,"什么是等级取向？","身…、辈…、权…","等级取向重视**身份、辈分和权威**，个人在等级体系中的位置影响他与他人相处的方式。",19],[2,"什么是群体取向？","忠…　·　合…","群体取向重视成员之间的**忠诚与合作**，倾向于通过协商达成共识。",19],[2,"什么是个人取向？","自…　·　独…","个人取向重视**自主和独立**，鼓励个人自己作出选择并为自己的行为负责。",19],[3,"什么是面子？","公众自…","面子是个人希望向他人展示并得到他人认可的**公众自我形象**。",20],[3,"什么是面子行为？","建…、维…、威…","面子行为是人们在交际中**建立、维护或威胁**自己或他人公众形象的行为。",20],[3,"不同文化的面子行为为什么会有差异？","价…","不同文化的**价值观**不同，人们所重视的公众形象和维护尊严的方式也会有所不同。",20],[3,"什么是方言？","地…　·　群…","方言是**某一地区或群体**特有的语言变体。",21],[3,"什么是皮钦语？","不同语…　·　结…","皮钦语是母语不同的人为了有限的交际目的，将**不同语言的成分结合**而形成的接触语。",21],[3,"什么是通用语？","共同使…","通用语是母语不同的群体为了相互沟通而**共同使用的语言**。",21],[3,"皮钦语和通用语的概念有什么区别？","形成方…　·　交际作…","皮钦语强调语言的**形成方式**，通用语强调语言在不同群体之间发挥的交际作用。",21],[3,"什么是暗语？","群…、组…、职…","暗语是**特定群体、组织或职业内部**使用的特殊词汇，群体以外的人往往不容易理解。",22],[3,"什么是专业术语？","准…　·　专业概…","专业术语是为满足特定专业的需要而形成的专门词汇，用来**准确表达专业概念**。",22],[3,"什么是俚语？","非…　·　群体身…","俚语是多用于**非正式场合**的非标准词语，常带有地域或群体色彩，能够体现说话者的群体身份。",22],[3,"什么是交谈禁忌？","不宜谈…　·　不宜用…","交谈禁忌是受文化传统或社会习俗影响，人们认为在特定关系或场合下**不宜谈论的话题或不宜使用的表达**。",23],[3,"什么是委婉语？","温…　·　间…","委婉语是用**温和、间接的说法**替代可能令人不安或受到冒犯的直白表达。",23],[3,"交谈禁忌与委婉语有什么联系？","减…　·　照…","交谈禁忌涉及哪些内容和说法应当避开。需要提及敏感内容时，委婉语可以**减少冒犯、照顾对方感受**。",23],[4,"什么是非言语交际？","词义以…","非言语交际指人们在一定语境中，利用**词义以外的线索**传递和理解信息的过程。",24],[4,"非言语交际与言语交际可以怎样配合？","独…　·　结…","非言语行为既可以**独立传递信息**，也可以与言语行为结合，共同表达意义。",24],[4,"非言语信息按来源可以分为哪两类？","交际者自…　·　环…","一类来自**交际者自身的行为**，另一类来自交际者对环境中空间和时间的使用。",24],[4,"非言语交际主要包括哪些形式？","身…、触…、副…、空…、时…","主要包括**身体语言、触觉交际、副语言、空间语言和时间语言**。",24],[4,"什么是身体语言？","身体动…　·　姿…、手…、面…、目…","身体语言是通过**局部或整个身体的动作**传递信息的方式，主要包括姿势、手势、面部表情和目光接触。",25],[4,"什么是身势学？","身体动…","身势学研究人们如何通过**身体动作**传递信息。",25],[4,"课件列出的六种普遍性面部表情是什么？","快…、悲…、恐…、愤…、厌…、惊…","六种基本表情是**快乐、悲伤、恐惧、愤怒、厌恶和惊讶**。",25],[4,"面部表情具有普遍性，为什么仍有文化差异？","时…　·　强…","不同文化中的人可以辨认相同的基本表情，但表达情绪的**时机与强度**可能不同。",25],[4,"目光接触为什么可能引起跨文化误解？","时…　·　方…","不同文化对**注视的时长和方式**有不同规范，同一种目光行为可能传达不同的态度。",26],[4,"什么是触觉交际？","身体接…","触觉交际是通过**身体接触**传递态度、情感和关系亲疏等信息的方式。",26],[4,"接触型和低接触型文化有什么区别？","接触频…　·　身体界…","接触型文化较常通过身体接触表示亲近，低接触型文化更重视**身体界限**，身体接触相对较少。",26],[4,"什么是副语言？","词义之外的声…","副语言是说话时借助**词义之外的声音线索**表达情绪、态度和意图的方式。",27],[4,"副语言包括哪三类声音表现？","声音表…、声音特…、独…","副语言包括**声音表现、声音特质和独立语声**。",27],[4,"副语言中的声音特质包括哪些方面？","音＿、音＿、节…、语…、重…、共…、语…","声音特质包括**音量、音高、节奏、语速、重音、共鸣和语气**。",27],[4,"副语言有声音，为什么仍属于非言语交际？","声音的特…","因为副语言传递的信息来自**声音的特点**，即使词句相同，说话方式也能改变听者的理解。",27],[4,"沉默的交际含义由什么决定？","关…、内…、情…","沉默的含义取决于**双方关系、谈话内容和具体情境**，需要结合文化背景来理解。",28],[4,"高语境交际中，人们怎样理解沉默？","共同背…","人们较能借助**共同背景**理解沉默，沉默可能传达思考、尊重、保留意见或默契。",28],[4,"低语境交际中，人们怎样理解沉默？","语言反…","人们更期待**明确的语言反馈**，较长的沉默容易让人觉得交流受阻，因而倾向于主动接话。",28],[4,"什么是空间语言？","安…　·　使…","空间语言是人们通过**安排和使用物理空间**传递交际信息的方式。",29],[4,"霍尔把人际距离由近到远分为哪四类？","亲…、个…、社…、公…","霍尔以美国人的交往习惯为基础，依次划分出**亲密距离、个人距离、社交距离和公众距离**。",29],[4,"霍尔划分的亲密距离是多少？","0 至 ＿＿ 英寸","亲密距离为**0至18英寸**，约为0至46厘米。",29],[4,"霍尔划分的个人距离是多少？","18 英寸至 ＿＿ 英尺","个人距离为**18英寸至4英尺**，约为46厘米至1.22米。",29],[4,"霍尔划分的社交距离是多少？","4 至 ＿＿ 英尺","社交距离为**4至12英尺**，约为1.22至3.66米。",29],[4,"霍尔划分的公众距离是多少？","12 至 ＿＿ 英尺","公众距离为**12至25英尺**，约为3.66至7.62米。",29]]</script>
+<input id="find" type="search" placeholder="搜索问题、答案或编号" aria-label="搜索问题、答案或编号">
+<div id="chapnav" aria-label="按章节筛选"></div><div id="list"></div></div></dialog>
+<script id="source" type="application/json">[[2,"霍夫斯泰德的文化维度理论是什么？","价…","比较不同社会的价值取向，解释观念和行为差异",0],[2,"霍夫斯泰德的文化维度理论包括哪五个维度？","个…、权…、不…、男…、长…","个人主义与集体主义、权力距离、不确定性规避、男性化与女性化、长期取向与短期取向",0],[2,"个人主义与集体主义的区分标准是什么？","个人、群体、优先","个人与群体目标冲突时，哪一方优先",1],[2,"什么是个人主义？","个人优…　·　独…、选…、成…","个人利益优先，重视独立自主、个人选择和成就",1],[2,"什么是集体主义？","群体优…　·　归…、忠…、合…、和…","群体利益优先，重视归属、忠诚、合作与和谐",1],[2,"什么是权力距离？","谁接受？接受什么？","权力较小的成员预期并接受权力分配不平等的程度",2],[2,"高权力距离文化有什么特点？","等…、权…、决…","接受等级差异、服从权威、决策集中",2],[2,"低权力距离文化有什么特点？","平…、参…、不同…","强调平等、鼓励参与决策、允许不同意见",2],[2,"什么是不确定性规避？","未…、模…　·　不…或威…","面对未知或模糊情境时感到不安或受威胁的程度",3],[2,"高不确定性规避文化有什么特点？","容忍度…　·　规…","对模糊情境容忍度低，依赖明确的规则和计划",3],[2,"低不确定性规避文化有什么特点？","容忍度…　·　变…","对模糊情境容忍度高，接受变化和不同意见",3],[2,"男性化与女性化这一维度衡量什么？","竞…与成…　·　关…与生…","社会更重视竞争与成就，还是关怀与生活质量",4],[2,"男性化文化有什么特点？","竞…、抱…、成…、物…","重视竞争、抱负、成就和物质回报，性别角色划分明确",4],[2,"女性化文化有什么特点？","关…、谦…、合…、生…","重视关怀、谦逊、合作和生活质量，性别角色划分灵活",4],[2,"长期取向与短期取向的区分标准是什么？","未…与当…","更看重未来回报，还是传统和当前的社会义务",5],[2,"什么是长期取向？","节…、储…、坚…","着眼长远回报，重视节俭、储蓄和坚持",5],[2,"什么是短期取向？","传…、社会义…","重视传统和当前义务，讲究稳定、面子和礼尚往来",5],[3,"高语境和低语境交际的区分标准是什么？","共…　·　情…","理解信息时对共同背景和具体情境的依赖程度",6],[3,"什么是高语境交际？","共…、彼…、具…","信息主要靠共同经验、彼此关系和情境传达，表达含蓄",6],[3,"什么是低语境交际？","语…　·　符…","信息主要靠明确的语言和符号传达，表达直接",6],[3,"同一种文化中，高语境和低语境交际能否并存？","程…","可以，高低语境是程度上的差异",6],[4,"单时制与多时制主要讨论什么？","时…、任…、人际关…","如何安排时间和任务，如何权衡日程与人际关系",7],[4,"什么是单时制？","一…　·　计…","一次做一件事，重视计划、守时和截止日期",7],[4,"什么是多时制？","同…　·　灵…","同时处理多件事，日程灵活，人际关系优先",7],[2,"克拉克洪与斯特罗德贝克的价值取向理论是什么？","共同的问…　·　不同的回…","各文化对共同基本问题的不同回答，形成不同的价值取向",8],[2,"克拉克洪与斯特罗德贝克提出了哪五种价值取向？","人性…、人与…、时…、活…、社…","人性取向、人与自然关系取向、时间取向、活动取向、社会关系取向",8],[1,"什么是跨文化交际？","不同文化背…","不同文化背景的人之间的交流",9],[1,"跨文化交际研究的目的是什么？","文化差…　·　交…","理解文化间的相互作用及文化差异对交际的影响",9],[1,"跨文化交际学形成的重要标志是什么？","19＿＿ 年　·　霍…　·　《无…》","1959年，爱德华·霍尔出版《无声的语言》",9],[1,"什么是文化？","信…、习…、价…、行…、社…、交…","群体共享的信念、习俗、价值观、行为方式、社会制度和交际模式的总和",10],[1,"文化如何传承？","后…、代…","后天习得、代际传递",10],[1,"文化由哪四个要素构成？","历…、宗…、社…、语…","历史、宗教、社会组织、语言",10],[1,"文化有哪五个基本特征？","习…、动…、普…、整…、适…","习得性、动态性、普遍存在性、整体性、适应性",11],[1,"什么是文化的习得性？","后…　·　社…","通过后天学习和社会交往获得",11],[1,"什么是文化的动态性？","社…、环…、文…","随社会发展、环境变化和文化接触而改变",11],[1,"什么是文化的普遍存在性？","日常生…","渗透于日常生活的各个方面",11],[1,"什么是文化的整体性？","相互联…　·　相互影…","各组成部分相互联系、相互影响",11],[1,"什么是文化的适应性？","调…　·　适…","调整生活和交往方式以适应环境变化",11],[1,"什么是文化认同？","归…","个人对某种文化或族群的归属感",12],[1,"文化认同是怎样形成的？","学…　·　接…","学习并接受群体的语言、传统、信仰、思维方式和社会规范",12],[1,"为什么说文化认同具有动态性？","个人经…　·　社会环…","随个人经历和社会环境变化而改变",12],[1,"为什么说文化认同具有多层次性？","同…　·　多…","同一个人可同时认同多个文化群体",12],[1,"什么是交际？","符…　·　共同形成意…","人们借助符号互动、共同形成意义的过程",13],[1,"交际有哪四个基本特征？","动…、符…、互…、语…","动态性、符号性、互动性、语境性",13],[1,"什么是交际的动态性？","不断发…","交流内容和双方的理解不断变化",13],[1,"什么是交际的符号性？","语…　·　非…","借助语言和非语言符号传递意义",13],[1,"什么是交际的互动性？","反…","双方根据彼此的反馈调整表达和理解",13],[1,"什么是交际的语境性？","场…　·　关…","同一信息的含义随场合和人际关系而变化",13],[2,"什么是文化价值观？","追…　·　行为…","群体对什么值得追求、什么行为可取的共同判断",14],[2,"文化价值观有什么特点？","深…、后…、稳…、变…","属于深层文化、后天习得、相对稳定、随社会发展而变化",14],[2,"价值观怎样影响人的行为？","选…、评…、解…","为作出选择、评价行为和解决冲突提供标准",14],[2,"什么是文化冲击？","困…、不安…、不适…","进入陌生文化后，因原有观念和规范受到挑战而产生的困惑、不安和不适应",14],[2,"什么是终极价值观？","最终目…　·　理想生…","对值得追求的最终目标或理想生活状态的看法",15],[2,"什么是工具性价值观？","行…、道…、能…","对值得提倡的行为方式、道德品质和能力的看法",15],[2,"人性取向讨论什么问题？","善…　·　恶…","人性本善、本恶还是善恶兼有",16],[2,"人性取向有哪三种基本观点？","本…、混…、本…","人性本恶、善恶混合、人性本善",16],[2,"人与自然关系取向有哪三种基本观点？","自然支…、人与自然和…、人支…","自然支配人、人与自然和谐相处、人支配自然",16],[2,"“自然支配人”强调什么？","接…　·　限…","接受自然条件对人的制约",16],[2,"“人与自然和谐相处”强调什么？","尊…　·　顺…","尊重和顺应自然规律",16],[2,"“人支配自然”强调什么？","改…　·　控…","主动改造和控制自然",16],[2,"什么是时间取向？","过…、现…、未…","作决定时对过去、现在、未来的重视程度",17],[2,"过去取向有什么特点？","历…、传…、长…","重视历史、传统和长辈经验，认为时间循环往复",17],[2,"现在取向有什么特点？","感…　·　体…","重视当下感受，顺其自然，享受眼前生活",17],[2,"未来取向有什么特点？","计…　·　长…","重计划和长远收益，认为时间线性发展、未来可改变",17],[2,"时间取向与单时制、多时制有什么区别？","时间阶…　·　安排…","前者关注哪个时间阶段更重要，后者关注如何安排时间和任务",17],[2,"按对生活方式的价值判断，活动取向分哪三类？","存…、自…、行…","存在取向、自我发展取向、行动取向",18],[2,"什么是存在取向？","顺…　·　接…","顺其自然、接纳现状",18],[2,"什么是自我发展取向？","内…　·　自…","内在成长、自我完善、人格和谐",18],[2,"什么是行动取向？","改…、完…、取…","主动改变现状、完成任务、取得成果",18],[2,"按人际交往与决策的方式，社会关系取向分哪三类？","等…、群…、个…","等级取向、群体取向、个人取向",19],[2,"什么是等级取向？","身…、辈…、权…","按身份、辈分和权威确定人际关系",19],[2,"什么是群体取向？","忠…　·　合…","重视群体忠诚与合作，通过协商达成共识",19],[2,"什么是个人取向？","自…　·　独…","自主决策，独立承担责任",19],[3,"什么是面子？","公众自…","个人希望向他人展示并得到认可的公众自我形象",20],[3,"什么是面子行为？","建…、维…、威…","建立、维护或威胁自己或他人公众形象的行为",20],[3,"不同文化的面子行为为什么会有差异？","价…","价值观不同，对公众形象和维护尊严的要求不同",20],[3,"什么是方言？","地…　·　群…","某一地区或群体特有的语言变体",21],[3,"什么是皮钦语？","不同语…　·　结…","母语不同的人为特定交际需要，混合多种语言成分形成的接触语",21],[3,"什么是通用语？","共同使…","不同母语群体之间共同使用的交际语言",21],[3,"皮钦语和通用语有什么区别？","形成方…　·　交际作…","前者看形成方式，后者看交际功能",21],[3,"什么是暗语？","群体内…　·　外…","群体内部使用、外人难懂的特殊词汇",22],[3,"什么是专业术语？","准…　·　专业概…","准确表达专业概念的专门词汇",22],[3,"什么是俚语？","非…　·　群体身…","非正式场合使用、带有地域或群体色彩的非标准词语",22],[3,"什么是交谈禁忌？","不宜谈…　·　不宜用…","特定文化或场合中不宜谈论的话题或不宜使用的表达",23],[3,"什么是委婉语？","温…　·　间…","用温和、间接的说法替代易引起不适或冒犯的表达",23],[3,"交谈禁忌与委婉语有什么联系？","减…　·　照…","用委婉语间接表达禁忌内容，减少冒犯",23],[4,"什么是非言语交际？","词义以…","借助词义以外的线索传递和理解信息",24],[4,"非言语交际与言语交际有什么关系？","独…　·　结…","独立传递信息，或与言语配合表达意义",24],[4,"非言语信息按来源可以分为哪两类？","交际者自…　·　环…","交际者自身的行为、对空间和时间的运用",24],[4,"非言语交际主要包括哪些形式？","身…、触…、副…、空…、时…","身体语言、触觉交际、副语言、空间语言、时间语言",24],[4,"身体语言主要有哪些形式？","姿…、手…、面…、目…","姿势、手势、面部表情、目光接触",25],[4,"什么是身势学？","身体动…","研究身体动作如何传递信息的学科",25],[4,"六种普遍性面部表情是什么？","快…、悲…、恐…、愤…、厌…、惊…","快乐、悲伤、恐惧、愤怒、厌恶、惊讶",25],[4,"面部表情的文化差异体现在哪些方面？","时…　·　强…","表达情绪的时机和强度因文化而异",25],[4,"目光接触为什么可能引起跨文化误解？","时…　·　方…","不同文化对注视的时长和方式有不同规范",26],[4,"什么是触觉交际？","身体接…","通过身体接触传递态度、情感和关系亲疏",26],[4,"接触型和低接触型文化有什么区别？","接触频…　·　身体界…","前者常以接触表示亲近，后者接触较少、更重身体界限",26],[4,"什么是副语言？","词义之外的声…","借助词义之外的声音线索传达情绪、态度和意图",27],[4,"副语言分为哪三类？","声音表…、声音特…、独…","声音表现、声音特质、独立语声",27],[4,"声音特质包括哪些方面？","音＿、音＿、节…、语…、重…、共…、语…","音量、音高、节奏、语速、重音、共鸣、语气",27],[4,"副语言有声音，为什么仍属于非言语交际？","声音的特…","意义来自声音特征而非词义",27],[4,"哪些因素决定沉默的含义？","关…、内…、情…、文…","双方关系、谈话内容、具体情境、文化背景",28],[4,"高语境交际中，人们怎样理解沉默？","共同背…","借助共同背景理解沉默，可表示思考、尊重、保留意见或默契",28],[4,"低语境交际中，人们怎样理解沉默？","语言反…","期待明确的语言反馈，容易把长时间沉默视为交流受阻",28],[4,"什么是空间语言？","安…　·　使…","通过空间的安排和使用传递信息",29],[4,"霍尔把人际距离由近到远分为哪四类？","亲…、个…、社…、公…","亲密距离、个人距离、社交距离、公众距离",29],[4,"霍尔划分的亲密距离是多少？","0 至 ＿＿ 英寸","0至18英寸",29],[4,"霍尔划分的个人距离是多少？","18 英寸至 ＿＿ 英尺","18英寸至4英尺",29],[4,"霍尔划分的社交距离是多少？","4 至 ＿＿ 英尺","4至12英尺",29],[4,"霍尔划分的公众距离是多少？","12 至 ＿＿ 英尺","12至25英尺",29]]</script>
 <script>(()=>{
 'use strict';
 const E=id=>document.getElementById(id),data=JSON.parse(E('source').textContent),all=data.map((x,i)=>i),core=all.filter(i=>data[i][4]<9),groups=["霍夫斯泰德的文化维度理论","个人主义与集体主义","权力距离","不确定性规避","男性化与女性化","长期取向与短期取向","高语境与低语境","单时制与多时制","克拉克洪与斯特罗德贝克的价值取向理论","跨文化交际与学科起源","文化的定义与构成","文化的五个特征","文化认同","交际的定义与特征","文化价值观与文化冲击","终极价值观与工具性价值观","人性与人与自然的关系","过去、现在与未来取向","活动取向","社会关系取向","面子与面子行为","方言、皮钦语与通用语","暗语、专业术语与俚语","交谈禁忌与委婉语","非言语交际","身体语言与面部表情","目光接触与身体接触","副语言","沉默","空间语言与四种人际距离"];
 const chapters=['','第一章 · 文化与交际','第二章 · 文化价值观','第三章 · 言语交际','第四章 · 非言语交际'];
 const key='ic-zh-one-point.20261231.v1',names={unit:'分组背',core:'重点',all:'全部',again:'再背',mark:'收藏'};
-const fmt=t=>t.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>'),pad=i=>String(i).padStart(2,'0');
+const pad=i=>String(i).padStart(2,'0');
 let s={set:'unit',u:0,pos:{},marks:[],grades:{}},saveOK=true;
 try{const incoming=JSON.parse(localStorage.getItem(key));if(incoming&&incoming.pos&&incoming.grades&&Array.isArray(incoming.marks)&&Object.keys(names).includes(incoming.set))s=incoming}catch(e){saveOK=false}
 let id=null,showing=false,menuChap=0,end=false;
 function slot(){return s.set==='unit'?'u'+s.u:s.set}
-groups.forEach((n,i)=>E('units').add(new Option(pad(i+1)+'　'+n,i)));
-E('units').onchange=()=>{s.u=Number(E('units').value);s.set='unit';render()};
-
 function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch(e){saveOK=false} E('local').textContent=saveOK?'进度保存在当前浏览器':'当前浏览器仅保留本次进度'}
 function getGroup(scope=s.set){if(scope==='unit')return all.filter(i=>data[i][4]===s.u);if(scope==='core')return core;if(scope==='again')return all.filter(i=>s.grades[i]===-1);if(scope==='mark')return all.filter(i=>s.marks.includes(i));return all}
-function tabs(){
- E('unitbar').hidden=s.set!=='unit';E('units').value=s.u;
- document.querySelectorAll('#tabs button').forEach(b=>{const k=b.dataset.set;b.innerHTML=names[k]+(k==='unit'?'':' <small>'+getGroup(k).length+'</small>');b.setAttribute('aria-pressed',String(k===s.set))});
+const mastered=g=>g.filter(i=>s.grades[i]===1).length;const listed=new Set([1,6,7,25,30,31,32,43,49,55,56,65,66,67,68,69,88,89,90,92,98,99,101,105]);
+
+function chooseTopic(){s.u=Number(this.value);s.set='unit';E('filter').open=false;render()}
+for(const k of ['units','topic']){
+ groups.forEach((n,i)=>E(k).add(new Option(pad(i+1)+'　'+n,i)));
+ E(k).onchange=chooseTopic;
 }
-const mastered=g=>g.filter(i=>s.grades[i]===1).length;
-function meter(g,idx){
- E('meter').hidden=g.length===0;
- E('num').innerHTML='<b>'+pad(idx+1)+'</b> / '+pad(g.length);
- E('fill').style.width=100*(idx+1)/Math.max(1,g.length)+'%';
- E('stat').textContent='已掌握 '+mastered(g)+' 张';
+for(const [scope,label] of Object.entries(names))E('scope').add(new Option(label,scope));
+E('scope').onchange=()=>{E('filter').open=false;changeSet(E('scope').value)};
+function tabs(g){
+ for(const x of document.querySelectorAll('#tabs button')){
+  const k=x.dataset.set, n=getGroup(k).length;
+  x.setAttribute('aria-pressed',String(s.set===k));x.title=names[k]+' · '+n+' 张';
+  E('scope').querySelector('[value="'+k+'"]').textContent=x.title;
+ }
+ E('scope').value=s.set;E('topic').value=E('units').value=s.u;
+ E('unitpicker').hidden=s.set!=='unit';E('groupnum').textContent='第 '+(s.u+1)+' 组';
+ E('summary').textContent=names[s.set]+' '+g.length+' 张　·　已掌握 '+g.filter(i=>s.grades[i]===1).length+' 张　·　未掌握 '+g.filter(i=>s.grades[i]===-1).length+' 张';
 }
 function mark(){
- let active=s.marks.includes(id),m=s.grades[id];
- E('bookmark').setAttribute('aria-pressed',String(active));
- E('bookmark').title=active?'取消收藏':'收藏本张';E('bookmark').setAttribute('aria-label',E('bookmark').title);
- E('state').textContent=m===1?'已掌握':m===-1?'再背一次':'';
- E('state').classList.toggle('ok',m===1)
+ let active=s.marks.includes(id);
+ for(const k of ['star','star-action'])E(k).setAttribute('aria-pressed',String(active));
+ E('star-action').textContent=active?'★':'☆';E('star-action').title=active?'取消收藏':'收藏';
+ E('star-action').setAttribute('aria-label',E('star-action').title);
+ for(const k of ['learned','known','unlearned','again'])E(k).setAttribute('aria-pressed',String(s.grades[id]===((k==='known'||k==='learned')?1:-1)));
 }
-function clearFocus(){if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();window.scrollTo(0,0)}
+function clearFocus(){document.activeElement?.blur();window.scrollTo(0,0)}
+function hint(on){
+ E('hint').hidden=!on;E('tips').setAttribute('aria-expanded',String(on));E('tipslabel').textContent=on?'收起':'提示'
+}
+function reveal(on){
+ showing=on;hint(false);
+ E('card').className='card '+(on?'back':'front')+' simple';
+ E('flip').setAttribute('aria-expanded',String(on));
+ E('answer').hidden=E('ratebox').hidden=!on;
+ E('study-action').textContent=!on?'显示答案':E('next').dataset.last==='1'?'完成':'下一张';
+}
+function phrase(el,t,splitAt=0){
+ el.replaceChildren();
+ const parts=splitAt?[t.slice(0,splitAt),t.slice(splitAt)]:t.split(/(?<=[，])/u);
+ for(const x of parts){
+  const span=document.createElement('span');span.textContent=x;
+  span.style.display='inline-block';span.style.maxWidth='100%';el.append(span)
+ }
+}
+const cuts={1:12,2:12,3:9,10:9,11:9,12:7,15:9,18:9,21:7,25:11,26:11,29:8,42:8,57:8,59:10,65:12,66:12,70:12,76:9,88:10,89:8,94:9,95:7,97:10,101:7,103:7,104:7,106:7};
 function render(target,finished=false){
- const g=getGroup();tabs();end=finished||!g.length;showing=false;
- E('study').hidden=end;E('dock').hidden=end;E('result').hidden=!end;
+ const g=getGroup();end=finished||!g.length;tabs(g);
+ for(const k of ['carousel','actions','meter','tool-actions','currentgroup'])E(k).hidden=end;
+ E('tips').disabled=end;E('result').hidden=!end;showing=false;
  if(end){showEnd(g,finished);save();clearFocus();return}
  id=g.includes(target)?target:g.includes(s.pos[slot()])?s.pos[slot()]:g[0];
- s.pos[slot()]=id;const idx=g.indexOf(id),[chapter,q,h,a,unit]=data[id];
- meter(g,idx);mark();
- E('chapter').textContent=(unit===9?'导论':chapters[chapter])+(unit<9?'　·　重点':'');
- E('q').textContent=q;E('hint').textContent=h;hint(false);
- E('answer').innerHTML=a.split('|').map(t=>'<p>'+fmt(t)+'</p>').join('');
-
-
- E('prev').disabled=idx===0;const last=idx===g.length-1;
- E('next').setAttribute('aria-label',last?'结束本轮':'下一张');E('next').title=last?'结束本轮':'下一张';E('next').innerHTML=last?'完成':arrow;
- E('announce').textContent='第'+(idx+1)+'张。'+q;
- reveal(false);save();clearFocus();
+ s.pos[slot()]=id;
+ const idx=g.indexOf(id),[ch,q,h,a,u]=data[id], last=idx===g.length-1;
+ E('currentgroup').textContent=(u===9?'导论':chapters[ch])+'　·　'+groups[u];
+ E('count').textContent=(idx+1)+' / '+g.length+' 张';
+ phrase(E('question'),q,cuts[id+1]||0); E('hint').textContent=h;
+ if(listed.has(id))E('cues').textContent=a.split('、').join('\n');else phrase(E('cues'),a);
+ E('topic').value=u;E('next').dataset.last=last?'1':'0';E('next').textContent=last?'完成':'下一张';
+ E('prev').disabled=E('previous-action').disabled=idx===0;
+ E('peek').hidden=last;E('carousel').classList.toggle('has-peek',!last);
+ E('peek').textContent=last?'':data[g[idx+1]][1];
+ mark();reveal(false);save();clearFocus();
 }
 function showEnd(g,finished){
- meter(g,g.length-1);const el=E('result');el.replaceChildren();
+ const el=E('result');el.replaceChildren();
  let title,copy,actions=[];
  if(!g.length){
-  if(s.set==='mark'){title='收藏夹里还没有卡片';copy='点卡片右上角的书签，就能把想常看的问题放在这里。';}
-  else{title=finished?'这轮复习完成了':'还没有待复习的卡片';copy=finished?'你已把这一组都标为掌握。':'翻面后点“再背一次”，卡片就会出现在这里。'}
+  if(s.set==='mark'){title='收藏夹里还没有卡片';copy='点右下角的星标，就能把想常看的问题放在这里。';}
+  else{title=finished?'这轮复习完成了':'还没有待复习的卡片';copy=finished?'你已把这一组都标为掌握。':'翻面后点“未掌握”，卡片就会出现在这里。'}
   actions=[['分组背','unit'],['全部卡片','all']];
  }else{
   let k=mastered(g),again=g.filter(i=>s.grades[i]===-1).length,left=g.length-k-again;
   title=k===g.length?'这组都掌握了':'已到这组最后一张';
   copy=['已掌握 '+k+' 张',again?'再背 '+again+' 张':'',left?'未标记 '+left+' 张':''].filter(Boolean).join('，')+'。';
-  if(again)actions.push(['复习待背卡片','weak']);
+  if(again)actions.push(['复习未掌握的卡片','weak']);
   if(left)actions.push(['继续未标记','unrated']);
   if(s.set==='unit'&&s.u<groups.length-1)actions.push(['下一组 · '+groups[s.u+1],'nextgroup']);
   if(s.set==='core'&&!again&&!left)actions.push(['接着背第 10 组','others']);
@@ -457,57 +520,81 @@ function showEnd(g,finished){
   else if(what==='unrated')render(g.find(i=>!s.grades[i]));
   else changeSet(what)
  };box.append(b)}
- E('announce').textContent=title+copy;
+ el.setAttribute('role','status');
 }
 function changeSet(k){if(k===s.set&&end){render(getGroup()[0]);return}s.set=k;render()}
-function hint(on){E('hint').hidden=!on;E('tips').textContent=on?'收起提示':'看提示';E('tips').setAttribute('aria-expanded',String(on))}
-function reveal(v){
- showing=v;E('card').classList.toggle('open',v); E('back').hidden=!v;E('flip').hidden=v;E('again').hidden=E('known').hidden=!v;
 
- if(v)E('announce').textContent='背诵答案。'+E('answer').innerText;
+function move(step){
+ if(end)return;
+ const g=getGroup(),n=g.indexOf(id)+step;
+ if(n<0)return;
+ E('filter').open=false;render(g[n],n>=g.length)
 }
-function move(step){if(end)return;let g=getGroup(),n=g.indexOf(id)+step;if(n<0)return;render(g[n],n>=g.length)}
-function grade(value){if(end||!showing)return;let g=getGroup(),idx=g.indexOf(id),follow=g[idx+1];s.grades[id]=value;save();if(follow===undefined)render(null,true);else render(follow)}
+function grade(value,stay=false){
+ if(end)return;
+ const g=getGroup(),idx=g.indexOf(id),follow=g[idx+1];s.grades[id]=value;
+ if(stay&&getGroup().includes(id)){mark();tabs(getGroup());save();return}
+ E('filter').open=false;render(follow,follow===undefined);
+}
 function favorite(){
- let g=getGroup(),i=g.indexOf(id),m=s.marks.indexOf(id);
+ if(end)return;
+ const i=getGroup().indexOf(id),m=s.marks.indexOf(id);
  if(m<0)s.marks.push(id);else s.marks.splice(m,1);
- save();if(s.set==='mark'&&m>=0){let next=getGroup();render(next[Math.min(i,next.length-1)]);return}
- mark();tabs();E('announce').textContent=m<0?'已收藏':'已取消收藏'
+ if(s.set==='mark'&&m>=0){let next=getGroup();render(next[Math.min(i,next.length-1)]);return}
+ mark();tabs(getGroup());save()
 }
-const arrow=E('next').innerHTML;
-document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>changeSet(b.dataset.set));
-E('prev').onclick=()=>move(-1);E('next').onclick=()=>move(1);
-E('flip').onclick=()=>reveal(true);E('hide').onclick=()=>{reveal(false);clearFocus()};
-E('tips').onclick=()=>hint(E('hint').hidden);
-E('middle').onclick=e=>{if(!showing&&!e.target.closest('button')&&!window.getSelection()?.toString())reveal(true)};
-E('again').onclick=()=>grade(-1);E('known').onclick=()=>grade(1);E('bookmark').onclick=favorite;E('print').onclick=()=>window.print();
+for(const b of document.querySelectorAll('#tabs button'))b.onclick=()=>{E('filter').open=false;changeSet(b.dataset.set)};
+E('prev').onclick=E('previous-action').onclick=()=>move(-1);
+E('next').onclick=()=>move(1);
+E('star-action').onclick=E('star').onclick=favorite;
+E('again').onclick=()=>grade(-1);E('known').onclick=()=>grade(1);
+E('unlearned').onclick=()=>grade(-1,true);E('learned').onclick=()=>grade(1,true);
+E('study-action').onclick=()=>{if(E('filter').open){E('filter').open=false;clearFocus()}if(showing)move(1);else reveal(true)};
+E('flip').onclick=()=>{if(!window.getSelection()?.toString())reveal(!showing)};
+E('tips').onclick=()=>{if(showing)reveal(false);hint(E('hint').hidden)};
+E('print').onclick=()=>window.print();
 function listings(){
  const txt=E('find').value.trim();let out=E('list');out.replaceChildren();
  E('chapnav').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===menuChap)));
- const matches=all.filter(i=>(menuChap===0||data[i][0]===menuChap)&&(data[i][1]+data[i][3]+groups[data[i][4]]).replace(/[|*]/g,'').includes(txt));
+ const matches=all.filter(i=>(menuChap===0||(menuChap===5?data[i][4]===9:data[i][4]!==9&&data[i][0]===menuChap))&&(String(i+1)+data[i][1]+data[i][3]+groups[data[i][4]]).replace(/[|*]/g,'').includes(txt));
  for(const i of matches){
   const b=document.createElement('button');b.className='entry';
   if(i===id&&!end)b.setAttribute('aria-current','true');
   let flag=(s.marks.includes(i)?'★ ':'')+(s.grades[i]===1?'已掌握':s.grades[i]===-1?'再背':data[i][4]<9?'重点':'');
   b.innerHTML='<i>'+pad(i+1)+'</i><span>'+data[i][1]+'</span>'+(flag?'<small>'+flag+'</small>':'');
-  b.onclick=()=>{if(s.set==='unit'){s.u=data[i][4]}else if(!getGroup().includes(i)){s.set='unit';s.u=data[i][4]}E('menu').close();render(i)};out.append(b)
+  b.onclick=()=>{if(s.set==='unit'){s.u=data[i][4]}else if(!getGroup().includes(i)){s.set='unit';s.u=data[i][4]}E('menu').close();E('filter').open=false;render(i)};out.append(b)
  }
  if(!matches.length)out.innerHTML='<p>没有找到相关卡片，试试换个词或切换章节。</p>';out.scrollTop=0;
 }
-['全部','第一章','第二章','第三章','第四章'].forEach((label,i)=>{let b=document.createElement('button');b.textContent=label;b.onclick=()=>{menuChap=i;listings()};E('chapnav').append(b)});
+['全部','第一章','第二章','第三章','第四章','导论'].forEach((label,i)=>{let b=document.createElement('button');b.textContent=label;b.onclick=()=>{menuChap=i;listings()};E('chapnav').append(b)});
 E('find').oninput=listings;
 E('catalog').onclick=()=>{menuChap=0;E('find').value='';listings();E('menu').showModal();E('close').focus();document.body.style.overflow='hidden'};
 E('close').onclick=()=>E('menu').close();E('menu').onclose=()=>document.body.style.overflow='';
 E('menu').onclick=e=>{if(e.target===E('menu'))E('menu').close()};
+
 document.addEventListener('keydown',e=>{
- if(E('menu').open||e.target.closest('select')||end||e.ctrlKey||e.altKey||e.metaKey)return;
- if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}
- if((e.key===' '||e.key==='Enter')&&!e.target.closest('button,input,summary')){e.preventDefault();reveal(!showing);clearFocus()}
+ if(E('menu').open||end||e.target.closest('select,input,summary')||e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1);return}
+ if((e.key===' '||e.key==='Enter')&&!e.target.closest('button')){e.preventDefault();E('study-action').click()}
  if(e.key==='1'&&showing)grade(-1);if(e.key==='2'&&showing)grade(1)
 });
-let origin;
-E('card').addEventListener('touchstart',e=>{const p=e.touches[0];origin=e.touches.length===1&&!e.target.closest('button,summary')?[p.clientX,p.clientY]:null},{passive:true});
-E('card').addEventListener('touchend',e=>{if(!origin||e.touches.length)return;const p=e.changedTouches[0],dx=p.clientX-origin[0],dy=p.clientY-origin[1];origin=null;if(Math.abs(dx)>75&&Math.abs(dx)>Math.abs(dy)*2.3&&!window.getSelection()?.toString())move(dx<0?1:-1)},{passive:true});
+let origin=null;
+const carousel=E('carousel');
+function resetDrag(){origin=null;carousel.classList.remove('dragging');carousel.style.removeProperty('--drag')}
+carousel.addEventListener('touchstart',e=>{
+ if(e.touches.length===1&&e.target.closest('#flip')){let t=e.touches[0];origin=[t.clientX,t.clientY]}
+},{passive:true});
+carousel.addEventListener('touchmove',e=>{
+ if(!origin||e.touches.length!==1)return resetDrag();
+ let t=e.touches[0],dx=t.clientX-origin[0],dy=t.clientY-origin[1];
+ if(Math.abs(dy)>Math.abs(dx))return resetDrag();
+ if(Math.abs(dx)>8){carousel.classList.add('dragging');carousel.style.setProperty('--drag',dx*.7+'px')}
+},{passive:true});
+carousel.addEventListener('touchcancel',resetDrag,{passive:true});
+carousel.addEventListener('touchend',e=>{
+ if(!origin)return;
+ let t=e.changedTouches[0],dx=t.clientX-origin[0],dy=t.clientY-origin[1];resetDrag();
+ if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.8){if(e.cancelable)e.preventDefault();move(dx<0?1:-1)}
+},{passive:false});
 render();document.documentElement.classList.add('ready');E('app').hidden=false;
-})();</script>
-</body></html>
+})();</script></body></html>
