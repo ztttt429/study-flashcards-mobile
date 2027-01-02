@@ -363,6 +363,10 @@ dialog::backdrop{background:#112d2485}
 #viewJoint[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
 #meter #count{font-size:15px}
 @media(max-width:370px){#meter{gap:3px}#meter #count,#meter #viewJoint,#meter #resetScope{font-size:13px}#viewJoint{padding-inline:7px}}
+</style><style>
+#downloadFavorites{margin-left:auto;min-height:36px;padding:4px 10px;color:var(--accent);background:white;border:1px solid var(--line);border-radius:20px;font-size:14px}
+#downloadFavorites:not([hidden])+#viewJoint{margin-left:0}
+@media(max-width:370px){#meter #downloadFavorites{font-size:13px;padding-inline:6px}}
 </style></head><body>
 <div id="paper"><h1>跨文化交际 · 三轮复习</h1><section class="paperpart"><h2>第1轮　中文背诵</h2><div class="item"><h3>1. 霍夫斯泰德的文化维度理论是什么？</h3><p>比较不同社会的价值取向，解释观念和行为差异</p></div>
 <div class="item"><h3>2. 霍夫斯泰德的文化维度理论包括哪五个维度？</h3><p>个人主义与集体主义、权力距离、不确定性规避、男性化与女性化、长期取向与短期取向</p></div>
@@ -825,7 +829,7 @@ dialog::backdrop{background:#112d2485}
 <div class="toolbar" id="meter">
 <label id="unitpicker"><span id="groupnum"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg><select id="units" aria-label="选择背诵主题"></select></label>
 <span id="count" role="status"></span><button class="reset-view" id="resetScope" hidden>全部</button>
-<button id="viewJoint" aria-pressed="false">★ 收藏刷题</button></div>
+<button id="downloadFavorites" hidden>下载收藏</button><button id="viewJoint" aria-pressed="false">★ 收藏刷题</button></div>
 <section id="spell" aria-label="看中文拼英文" hidden>
 <div id="spellTrack" role="progressbar" aria-label="拼写进度"><i></i></div>
 <div id="drill">
@@ -946,6 +950,7 @@ function labelFavorites(){
  ['toCN','toWord','toEN'].forEach((k,i)=>E(k).textContent=titles[i]);
  E('rounds').classList.toggle('favorites',linked);
  E('viewJoint').textContent=linked?'‹ 返回原练习':'★ 收藏刷题 · '+q;
+ E('downloadFavorites').hidden=!linked;E('downloadFavorites').disabled=!q;
  E('viewJoint').setAttribute('aria-pressed',String(linked));
  E('scope').parentElement.parentElement.hidden=linked;
  const locked=isWord()&&s.set==='mark';
@@ -953,6 +958,55 @@ function labelFavorites(){
  E('wordSet').value=locked?'all':s.words;
  E('wordSet').title=locked?'复习收藏时包含所有关联词语':'';
 }
+function downloadFavorites(){
+ const questions=base.filter(i=>savedQuestions.has(i));
+ if(!questions.length)return;
+ const words=decks.word.filter(isSaved);
+ const doc=document.implementation.createHTMLDocument('跨文化交际 · 我的收藏');
+ doc.documentElement.lang='zh-CN';
+ function add(parent,tag,text){
+  const node=doc.createElement(tag);
+  if(text!==undefined)node.textContent=text;
+  parent.append(node);return node
+ }
+ add(doc.head,'meta').setAttribute('charset','utf-8');
+ const viewport=add(doc.head,'meta');viewport.name='viewport';viewport.content='width=device-width,initial-scale=1';
+ add(doc.head,'style',`
+ *{box-sizing:border-box}body{margin:auto;max-width:720px;padding:16px;background:#f3f6f2;color:#152d25;font:16px/1.65 system-ui,sans-serif;overflow-wrap:anywhere}
+ h1,h2{font-size:21px;margin:12px 0}nav{position:sticky;top:0;display:flex;background:#155240;border-radius:12px;padding:9px 0;z-index:1}
+ a{color:white;text-align:center;flex:1;text-decoration:none}section{scroll-margin-top:58px}article{background:white;border-radius:14px;padding:16px;margin:12px 0;break-inside:avoid}
+ small{color:#526d61}h3{margin:7px 0;font-size:17px}p{white-space:pre-line;margin:8px 0 0;border-top:1px solid #dce6df;padding-top:10px}
+ @media print{nav{display:none}body{background:white}article{padding:5px;border-bottom:1px solid #ccc}}
+ `);
+ const date=new Date(),stamp=[date.getFullYear(),pad(date.getMonth()+1),pad(date.getDate())].join('-');
+ add(doc.body,'h1','跨文化交际 · 我的收藏');
+ add(doc.body,'small',stamp+'　'+questions.length+' 题 · '+words.length+' 个词');
+ const nav=add(doc.body,'nav');
+ function section(id,name){
+  add(nav,'a',name).setAttribute('href','#'+id);
+  const el=add(doc.body,'section');el.id=id;add(el,'h2',name);return el
+ }
+ function item(parent,label,q,a){
+  const el=add(parent,'article');add(el,'small',label);add(el,'h3',q);add(el,'p',a)
+ }
+ const cn=section('cn','中文'),vocab=section('words','拼写'),en=section('en','英文');
+ for(const i of questions){
+  const label='第 '+(i+1)+' 题 · '+groups[data[i][4]];
+  item(cn,label,data[i][1],listed.has(i)?data[i][3].split('、').join('\n'):data[i][3]);
+  item(en,label,extra[i].q,extra[i].a)
+ }
+ for(const i of words){
+  const term=meta[i].t;
+  const refs=term.refs.filter(q=>savedQuestions.has(q)).map(q=>q+1);
+  item(vocab,'关联第 '+refs.join('、')+' 题',term.zh,term.en)
+ }
+ const link=document.createElement('a');
+ link.download='跨文化交际_我的收藏_'+stamp+'.html';
+ const url=URL.createObjectURL(new Blob(['<!doctype html>',doc.documentElement.outerHTML],{type:'text/html;charset=utf-8'}));
+ link.href=url;document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),60000)
+}
+E('downloadFavorites').onclick=downloadFavorites;
 function returnToPractice(){
  const prev=s.beforeFavorites;
  if(prev && modes.includes(prev.mode) && Object.hasOwn(names,prev.set) && prev.set!=='mark'){
