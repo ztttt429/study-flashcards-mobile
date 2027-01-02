@@ -355,6 +355,14 @@ dialog::backdrop{background:#112d2485}
 .mode-tabs .full-link{white-space:nowrap}
 @media(max-width:470px){.mode-tabs{gap:4px}.mode-tabs .page-name svg{display:none}.mode-tabs .page-name,.mode-tabs button,.mode-tabs .full-link{font-size:14px;white-space:nowrap;padding-inline:3px;gap:3px}}
 @media(max-width:355px){.mode-tabs button svg{display:none}}
+</style><style>
+#rounds.favorites button{padding-inline:clamp(5px,2vw,12px);white-space:nowrap}
+@media(max-width:400px){#rounds.favorites button{font-size:13px;padding-inline:5px}}
+#meter{justify-content:flex-start;gap:6px}
+#viewJoint{margin-left:auto;border:1px solid var(--line);border-radius:20px;min-height:36px;background:#fff;padding:5px 12px;font-weight:600}
+#viewJoint[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+#meter #count{font-size:15px}
+@media(max-width:370px){#meter{gap:3px}#meter #count,#meter #viewJoint,#meter #resetScope{font-size:13px}#viewJoint{padding-inline:7px}}
 </style></head><body>
 <div id="paper"><h1>跨文化交际 · 三轮复习</h1><section class="paperpart"><h2>第1轮　中文背诵</h2><div class="item"><h3>1. 霍夫斯泰德的文化维度理论是什么？</h3><p>比较不同社会的价值取向，解释观念和行为差异</p></div>
 <div class="item"><h3>2. 霍夫斯泰德的文化维度理论包括哪五个维度？</h3><p>个人主义与集体主义、权力距离、不确定性规避、男性化与女性化、长期取向与短期取向</p></div>
@@ -810,13 +818,14 @@ dialog::backdrop{background:#112d2485}
 </div>
 <div id="currentgroup"></div>
 <div id="summary"></div>
-<div id="jointRow"><span id="jointStats"></span><button id="viewJoint">复习收藏</button></div>
+<div id="jointRow"><span id="jointStats"></span></div>
 <div class="tool-actions" id="tool-actions"><button id="prev">上一张</button><button id="next">下一张</button><button id="learned">已掌握</button><button id="unlearned">未掌握</button><button id="star">收藏</button></div>
 <div id="statsrow"><span id="local"></span><button id="print">打印三轮复习</button></div>
 </div></details>
 <div class="toolbar" id="meter">
 <label id="unitpicker"><span id="groupnum"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg><select id="units" aria-label="选择背诵主题"></select></label>
-<span id="count" role="status"></span><button class="reset-view" id="resetScope" hidden>全部</button></div>
+<span id="count" role="status"></span><button class="reset-view" id="resetScope" hidden>全部</button>
+<button id="viewJoint" aria-pressed="false">★ 收藏刷题</button></div>
 <section id="spell" aria-label="看中文拼英文" hidden>
 <div id="spellTrack" role="progressbar" aria-label="拼写进度"><i></i></div>
 <div id="drill">
@@ -866,7 +875,7 @@ const groups=["霍夫斯泰德的文化维度理论","个人主义与集体主�
 const chapters=['','第一章 · 文化与交际','第二章 · 文化价值观','第三章 · 言语交际','第四章 · 非言语交际'];
 
 const key='ic-three-rounds.v1',oldKey='ic-step-review.20261231.v1',zhKey='ic-zh-one-point.20261231.v1';
-const names={all:'全部',unit:'分组',core:'重点',again:'再练',mark:'联合收藏',known:'已掌握'},labels={cn:'中文背诵',word:'名词拼写',en:'英文背诵'};
+const names={all:'全部',unit:'分组',core:'重点',again:'再练',mark:'收藏',known:'已掌握'},labels={cn:'中文背诵',word:'名词拼写',en:'英文背诵'};
 const base=data.map((_,i)=>i), decks={cn:base,word:[],en:english}, meta=[],alias=new Map();
 for(const i of base){
  const [ch,q,h,a,u]=data[i];meta[i]={k:'cn',i};alias.set(i,i);
@@ -930,14 +939,32 @@ function linkedWordCount(questions){
 function labelFavorites(){
  const q=savedQuestions.size,w=savedItems.size-q*2;
  E('jointStats').textContent='联合收藏　'+q+' 题 · '+w+' 个词';
- E('viewJoint').textContent=s.set==='mark'?'看全部':'复习收藏';
- E('viewJoint').disabled=q===0&&s.set!=='mark';
+ const linked=s.set==='mark';
+ E('rounds').setAttribute('aria-label',linked?'收藏刷题分类':'切换复习轮次');
+ document.querySelector('.header h1').textContent=linked?'收藏刷题':'分点背诵';
+ const titles=linked?['中文 '+q,'拼写 '+w,'英文 '+q]:['① 中文','② 拼写','③ 英文'];
+ ['toCN','toWord','toEN'].forEach((k,i)=>E(k).textContent=titles[i]);
+ E('rounds').classList.toggle('favorites',linked);
+ E('viewJoint').textContent=linked?'‹ 返回原练习':'★ 收藏刷题 · '+q;
+ E('viewJoint').setAttribute('aria-pressed',String(linked));
+ E('scope').parentElement.parentElement.hidden=linked;
  const locked=isWord()&&s.set==='mark';
  E('wordSet').disabled=locked;
  E('wordSet').value=locked?'all':s.words;
  E('wordSet').title=locked?'复习收藏时包含所有关联词语':'';
 }
-E('viewJoint').onclick=()=>changeSet(s.set==='mark'?'all':'mark');
+function returnToPractice(){
+ const prev=s.beforeFavorites;
+ if(prev && modes.includes(prev.mode) && Object.hasOwn(names,prev.set) && prev.set!=='mark'){
+  s.mode=prev.mode;s.u=prev.u;s.words=prev.words;
+  changeSet(prev.set)
+ }else changeSet('all')
+}
+E('viewJoint').onclick=()=>{
+ if(s.set==='mark'){returnToPractice();return}
+ s.beforeFavorites={mode:s.mode,set:s.set,u:s.u,words:s.words};
+ changeSet('mark')
+};
 let toastTimer;
 function linkedFeedback(line){
  const bar=E('jointFeedback');
@@ -969,7 +996,7 @@ for(const k of ['units','topic']){
  groups.forEach((n,i)=>E(k).add(new Option(pad(i+1)+'　'+n,i)));
  E(k).onchange=function(){if(this.value==='-1')changeSet('all');else selectTopic.call(this)}
 }
-for(const [v,name] of Object.entries(names))E('scope').add(new Option(name,v));
+for(const [v,name] of Object.entries(names))if(v!=='mark')E('scope').add(new Option(name,v));
 function changeSet(scope){s.set=scope;E('filter').open=false;render()}
 E('scope').onchange=()=>changeSet(E('scope').value);
 E('wordSet').onchange=()=>{s.words=E('wordSet').value;if(isWord())s.set='all';E('filter').open=false;render()};
@@ -1004,7 +1031,7 @@ function tabs(g){
  E('scope').value=s.set;E('units').value=s.u;E('topic').value=s.set==='unit'?s.u:-1;
  E('unitpicker').hidden=s.set!=='unit';E('groupnum').textContent='第 '+(s.u+1)+' 组';
  E('summary').textContent=labels[s.mode]+'　已掌握 '+g.filter(i=>s.grades[i]===1).length+unit+'　再练 '+g.filter(i=>s.grades[i]===-1).length+unit;
- E('resetScope').hidden=s.set==='all';E('resetScope').textContent='看全部';
+ E('resetScope').hidden=s.set==='all'||s.set==='mark';E('resetScope').textContent='看全部';
  labelFavorites();E('mtitle').textContent=(s.set==='mark'?'联合收藏 · ':'')+labels[s.mode];E('app').dataset.round=s.mode;
  E('tipslabel').textContent=isWord()?'提示字母':'提示';E('tips').setAttribute('aria-controls',isWord()?'boxes':'hint');
  E('tips').setAttribute('aria-expanded',String(!isWord()&&!E('hint').hidden));
@@ -1041,8 +1068,9 @@ const cuts={1:12,2:12,3:9,10:9,11:9,12:7,15:9,18:9,21:7,25:11,26:11,29:8,42:8,57
 
 function render(target,finished=false,focus=false){
  const g=getGroup();end=finished||!g.length;tabs(g);
+ E('count').hidden=end;E('unitpicker').hidden=end||s.set!=='unit';E('resetScope').hidden ||= end;
  const spelling=isWord();
- for(const k of ['meter','tool-actions','currentgroup'])E(k).hidden=end;
+ for(const k of ['tool-actions','currentgroup'])E(k).hidden=end;
  E('actions').hidden=E('carousel').hidden=end||spelling;
  E('spell').hidden=end||!spelling;E('tips').disabled=end;E('result').hidden=!end;showing=false;
  if(end){showEnd(g,finished);save();clearFocus();return}
@@ -1092,13 +1120,13 @@ function showEnd(g,finished){
  el.append(h,p,box);el.setAttribute('role','status');
  function opt(label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=fn;box.append(b)}
  if(s.set==='all'&&finished)opt('重新从中文开始',()=>changeRound('cn',true));
- if(bad.length)opt('复习未掌握的内容',()=>{s.set='again';render(bad[0])});
+ if(bad.length&&s.set!=='mark')opt('复习未掌握的内容',()=>{s.set='again';render(bad[0])});
  if(s.set==='unit'&&s.u<29)opt('下一组 · '+groups[s.u+1],()=>{s.u++;render(getGroup()[0])});
  if(s.set==='mark'&&g.length&&finished&&s.mode!=='en'){
   const nextMode=isWord()?'en':'word';
   opt(nextMode==='word'?'练习收藏的词语':'背诵收藏的英文卡',()=>{s.mode=nextMode;render(getGroup()[0])});
  }
- if(s.set!=='all')opt('回到本轮全部',()=>changeSet('all'));
+ if(s.set!=='all'&&s.set!=='mark')opt('回到本轮全部',()=>changeSet('all'));
  if(g.length)opt('从头再练一遍',()=>render(g[0]))
 }
 function goToNext(g,i,focus=false){
