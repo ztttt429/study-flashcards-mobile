@@ -47,6 +47,7 @@ main,.primary-dock{--side:26px}
 .tool-actions button{font-size:.83rem}
 .tool-actions button[aria-pressed=true]{background:var(--wash);border-color:#98aea1;color:var(--accent);font-weight:650}
 .toolbar{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;min-height:42px;margin:9px 0 4px;color:var(--muted)}
+#xisi-highlight{display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border-radius:18px;background:var(--white);color:var(--accent);font-size:14px;text-decoration:none;font-weight:600;border:1px solid var(--line)}
 #count{font-size:1rem;font-weight:650;font-variant-numeric:tabular-nums}
 #state-label{font-size:.78rem}
 .reset-view{min-height:32px;padding:.2rem .45rem;font-size:.79rem;color:var(--accent)}
@@ -203,7 +204,7 @@ main,.primary-dock{--side:26px}
     <details class="disclosure" id="library"><summary>资料与进度备份</summary><div class="library" id="links"></div><div class="transfer"><button type="button" id="export">导出进度</button><button type="button" id="import">导入进度</button><input type="file" id="import-file" accept=".json,application/json" hidden><span class="status" id="transfer-status" role="status"></span></div></details>
     </div>
   </details>
-  <div class="toolbar"><span id="count" role="status"></span><span id="state-label" hidden></span><button class="reset-view" id="reset-view" type="button" hidden>查看全部卡片</button></div>
+  <div class="toolbar"><span id="count" role="status"></span><a id="xisi-highlight" href="xisi-highlight.html" hidden>挖空荧光</a><span id="state-label" hidden></span><button class="reset-view" id="reset-view" type="button" hidden>查看全部卡片</button></div>
   <div class="carousel" id="carousel">
   <article id="card" class="card front">
     <div class="recall">
@@ -308,6 +309,7 @@ function selectCourse(id) {
   state.active = id;
   get('quiz-link').href = '#quiz/' + (id === 'M' ? 'M' : 'X');
   const deck = decks[id];
+  get('xisi-highlight').hidden = id !== 'K' && id !== 'X';
   get('course-k').setAttribute('aria-pressed', id === 'K');
   get('course-x').setAttribute('aria-pressed', id === 'X');
   get('course-m').setAttribute('aria-pressed', id === 'M');
