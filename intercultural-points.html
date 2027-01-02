@@ -333,6 +333,23 @@ dialog::backdrop{background:#112d2485}
 @media print{#paper .paperpart{font:10pt/1.4 "Microsoft YaHei",sans-serif}#paper .paperpart .pair{padding:3pt 0}}
 
 
+#jointRow{border-top:1px solid var(--line);padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#jointStats{font-size:.9rem;color:var(--accent);font-weight:600}
+#viewJoint{min-height:40px;padding:.35rem .7rem;white-space:nowrap;font-size:.86rem;color:var(--accent)}
+#jointFeedback{position:fixed;z-index:12;left:50%;bottom:calc(78px + env(safe-area-inset-bottom));transform:translateX(-50%);color:white;background:#154d3bee;box-shadow:0 4px 20px #09231513;border-radius:14px;width:max-content;max-width:94vw;padding:10px 16px;font-size:14px;line-height:1.5;pointer-events:none;text-align:center}
+#jointDialog{width:min(445px,calc(100vw - 26px));padding:0;border-radius:18px}
+.jointContent{padding:22px 21px 17px;max-height:86vh;max-height:86dvh;overflow-y:auto;overscroll-behavior:contain}
+#jointTitle{font-size:1.12rem;line-height:1.5;overflow-wrap:anywhere}
+#jointHelp{font-size:14px;color:var(--muted);margin:7px 0 13px}
+#jointQuestions label{display:flex;align-items:center;gap:11px;padding:12px 0;font-size:15px;min-height:50px;border-top:1px solid var(--line);cursor:pointer}
+#jointQuestions input{accent-color:var(--accent);min-height:20px;height:20px;width:20px;flex:none;margin:0}
+.jointChoice,.jointButtons{display:flex;gap:9px}
+.jointChoice{border-top:1px solid var(--line)}
+.jointChoice button{font-size:14px;padding:4px 7px;color:var(--accent);border:0}
+.jointButtons{margin-top:10px}.jointButtons button{flex:1;font-size:15px}
+#keepChoice{background:var(--accent);color:white;border:0;font-weight:650}
+@media(max-width:355px){#jointStats,#jointFeedback{font-size:13px}#jointFeedback{padding-inline:11px}.jointContent{padding:16px}}
+@media print{#jointFeedback{display:none!important}}
 </style><style>
 .mode-tabs .return-site{padding:0;min-width:28px}
 .mode-tabs .full-link{white-space:nowrap}
@@ -793,6 +810,7 @@ dialog::backdrop{background:#112d2485}
 </div>
 <div id="currentgroup"></div>
 <div id="summary"></div>
+<div id="jointRow"><span id="jointStats"></span><button id="viewJoint">复习收藏</button></div>
 <div class="tool-actions" id="tool-actions"><button id="prev">上一张</button><button id="next">下一张</button><button id="learned">已掌握</button><button id="unlearned">未掌握</button><button id="star">收藏</button></div>
 <div id="statsrow"><span id="local"></span><button id="print">打印三轮复习</button></div>
 </div></details>
@@ -824,6 +842,16 @@ dialog::backdrop{background:#112d2485}
 <section id="result" hidden></section>
 <div class="primary-dock" id="actions"><button class="previous-action" id="previous-action" aria-label="上一张" title="上一张">‹</button><button id="study-action" aria-controls="answer">显示答案</button><button class="star-action" id="star-action" aria-pressed="false" aria-label="收藏" title="收藏">☆</button></div>
 </div></main>
+<div id="jointFeedback" role="status" aria-live="polite" hidden></div>
+<dialog id="jointDialog" aria-labelledby="jointTitle" aria-describedby="jointHelp">
+<div class="jointContent">
+<h2 id="jointTitle"></h2>
+<p id="jointHelp">勾选要保留的题目。每题包含中英文卡和对应词语。</p>
+<div id="jointQuestions"></div>
+<div class="jointChoice"><button id="pickAll">全选</button><button id="pickNone">全不选</button></div>
+<div class="jointButtons"><button id="cancelJoint">取消</button><button id="keepChoice">保存</button></div>
+</div>
+</dialog>
 <dialog id="menu" aria-labelledby="mtitle"><div class="drawer">
 <div class="mhead"><h2 id="mtitle">全部问题</h2><button id="close">关闭</button></div>
 <input id="find" type="search" placeholder="搜索中文、英文或题号" aria-label="搜索问题、答案或编号">
@@ -838,7 +866,7 @@ const groups=["霍夫斯泰德的文化维度理论","个人主义与集体主�
 const chapters=['','第一章 · 文化与交际','第二章 · 文化价值观','第三章 · 言语交际','第四章 · 非言语交际'];
 
 const key='ic-three-rounds.v1',oldKey='ic-step-review.20261231.v1',zhKey='ic-zh-one-point.20261231.v1';
-const names={all:'全部',unit:'分组',core:'重点',again:'再练',mark:'收藏',known:'已掌握'},labels={cn:'中文背诵',word:'名词拼写',en:'英文背诵'};
+const names={all:'全部',unit:'分组',core:'重点',again:'再练',mark:'联合收藏',known:'已掌握'},labels={cn:'中文背诵',word:'名词拼写',en:'英文背诵'};
 const base=data.map((_,i)=>i), decks={cn:base,word:[],en:english}, meta=[],alias=new Map();
 for(const i of base){
  const [ch,q,h,a,u]=data[i];meta[i]={k:'cn',i};alias.set(i,i);
@@ -872,21 +900,67 @@ try{
   }
  }
 }catch(e){saveOK=false}
+// A saved question owns both cards and all its linked terms.
+// Only explicit term clicks expand to multiple questions. Derived terms do not fan out.
+const termsFor=base.map(()=>[]);
+for(const w of decks.word)for(const q of meta[w].t.refs)termsFor[q].push(w);
+const owners=i=>meta[i].k==='word'?meta[i].t.refs:[meta[i].i];
+const savedQuestions=new Set();
+for(const raw of s.marks){
+ const i=alias.get(Number(raw));
+ if(i===undefined||!meta[i])continue;
+ if(s.linkedFavorites===1){
+  if(meta[i].k==='cn')savedQuestions.add(i);
+ }else for(const q of owners(i))savedQuestions.add(q)
+}
+let savedItems;
+function syncFavorites(){
+ const items=new Set();
+ for(const q of savedQuestions){
+  items.add(q);items.add(english[q]);
+  for(const w of termsFor[q])items.add(w)
+ }
+ savedItems=items;s.marks=[...items];s.linkedFavorites=1;
+}
+syncFavorites();
+const isSaved=i=>savedItems.has(i);
+function linkedWordCount(questions){
+ return new Set(questions.flatMap(q=>termsFor[q])).size;
+}
+function labelFavorites(){
+ const q=savedQuestions.size,w=savedItems.size-q*2;
+ E('jointStats').textContent='联合收藏　'+q+' 题 · '+w+' 个词';
+ E('viewJoint').textContent=s.set==='mark'?'看全部':'复习收藏';
+ E('viewJoint').disabled=q===0&&s.set!=='mark';
+ const locked=isWord()&&s.set==='mark';
+ E('wordSet').disabled=locked;
+ E('wordSet').value=locked?'all':s.words;
+ E('wordSet').title=locked?'复习收藏时包含所有关联词语':'';
+}
+E('viewJoint').onclick=()=>changeSet(s.set==='mark'?'all':'mark');
+let toastTimer;
+function linkedFeedback(line){
+ const bar=E('jointFeedback');
+ clearTimeout(toastTimer);bar.textContent=line;bar.hidden=false;
+ toastTimer=setTimeout(()=>{bar.hidden=true;bar.textContent=''},2350)
+}
+
 let id=null,showing=false,menuChap=0,end=false;
 function save(){
  try{localStorage.setItem(key,JSON.stringify(s))}catch(e){saveOK=false}
  E('local').textContent=saveOK?'进度保存在当前浏览器':'当前浏览器仅保留本次进度'
 }
 function isWord(){return s.mode==='word'}
-function slot(){return s.mode+(isWord()?'.'+s.words:'')+':'+(s.set==='unit'?'u'+s.u:s.set)}
+function slot(){if(s.set==='mark')return s.mode+':linked';return s.mode+(isWord()?'.'+s.words:'')+':'+(s.set==='unit'?'u'+s.u:s.set)}
 function pool(){
  return !isWord()||s.words==='all'?decks[s.mode]:decks.word.filter(i=>meta[i].t.core===(s.words==='core'))
 }
 function inGroup(i,u){return meta[i].k==='word'?meta[i].t.refs.some(j=>data[j][4]===u):data[i][4]===u}
 function getGroup(scope=s.set){
+ if(scope==='mark')return decks[s.mode].filter(isSaved);
  const list=pool();
  if(scope==='all')return list;
- return list.filter(i=>scope==='unit'?inGroup(i,s.u):scope==='core'?data[i][4]<9:scope==='again'?s.grades[i]===-1:scope==='known'?s.grades[i]===1:s.marks.includes(i))
+ return list.filter(i=>scope==='unit'?inGroup(i,s.u):scope==='core'?data[i][4]<9:scope==='again'?s.grades[i]===-1:scope==='known'?s.grades[i]===1:isSaved(i))
 }
 function questionFor(j){const m=meta[j];return m.k==='en'&&s.lang==='en'?extra[m.i].q:data[j][1]}
 function selectTopic(){s.u=+this.value;s.set='unit';E('filter').open=false;render()}
@@ -904,7 +978,19 @@ E('resetScope').onclick=()=>changeSet('all');
 function changeRound(mode,first=false){
  E('filter').open=false;
  if(s.mode===mode&&s.set==='all'&&!end&&!first)return;
- s.mode=mode;s.set='all';render(first?getGroup()[0]:undefined)
+ const linked=s.set==='mark'&&!first;
+ const prev=linked&&!end&&id!==null?id:null;
+ s.mode=mode;s.set=linked?'mark':'all';
+ let pick=first?getGroup()[0]:undefined;
+ if(linked&&prev!==null){
+  const refs=owners(prev).filter(q=>savedQuestions.has(q));
+  const candidates=getGroup();
+  const preferred=s.pos[slot()];
+  const related=i=>owners(i).some(q=>refs.includes(q));
+  if(candidates.includes(preferred)&&related(preferred))pick=preferred;
+  else pick=candidates.find(related)
+ }
+ render(pick)
 }
 document.querySelectorAll('#rounds button').forEach(b=>b.onclick=()=>changeRound(b.dataset.step));
 function tabs(g){
@@ -919,15 +1005,17 @@ function tabs(g){
  E('unitpicker').hidden=s.set!=='unit';E('groupnum').textContent='第 '+(s.u+1)+' 组';
  E('summary').textContent=labels[s.mode]+'　已掌握 '+g.filter(i=>s.grades[i]===1).length+unit+'　再练 '+g.filter(i=>s.grades[i]===-1).length+unit;
  E('resetScope').hidden=s.set==='all';E('resetScope').textContent='看全部';
- E('mtitle').textContent=labels[s.mode];E('app').dataset.round=s.mode;
+ labelFavorites();E('mtitle').textContent=(s.set==='mark'?'联合收藏 · ':'')+labels[s.mode];E('app').dataset.round=s.mode;
  E('tipslabel').textContent=isWord()?'提示字母':'提示';E('tips').setAttribute('aria-controls',isWord()?'boxes':'hint');
- E('tips').setAttribute('aria-expanded','false');
+ E('tips').setAttribute('aria-expanded',String(!isWord()&&!E('hint').hidden));
 }
 function mark(){
- let active=s.marks.includes(id);
- E('spellstar').textContent=active?'★':'☆';E('spellstar').setAttribute('aria-label',active?'取消收藏':'收藏');for(const k of ['star','star-action','spellstar'])E(k).setAttribute('aria-pressed',String(active));
- E('star-action').textContent=active?'★':'☆';E('star-action').title=active?'取消收藏':'收藏';
- E('star-action').setAttribute('aria-label',E('star-action').title);
+ const active=isSaved(id),refs=owners(id),multi=refs.length>1;
+ const label=active?(multi?'管理关联收藏':'取消整题收藏'):(multi?'联合收藏 '+refs.length+' 题':'联合收藏');
+ for(const k of ['star','star-action','spellstar']){
+  const b=E(k);b.setAttribute('aria-pressed',String(active));b.title=label;b.setAttribute('aria-label',label);
+  b.textContent=k==='star'?label:active?'★':'☆'
+ }
  for(const k of ['learned','known','unlearned','again'])E(k).setAttribute('aria-pressed',String(s.grades[id]===((k==='known'||k==='learned')?1:-1)));
 }
 function clearFocus(){document.activeElement?.blur();window.scrollTo(0,0)}
@@ -1000,12 +1088,16 @@ function showEnd(g,finished){
  const h=document.createElement('h2'),p=document.createElement('p'),box=document.createElement('div');
  h.textContent=finished?(s.set==='all'?'第三轮已完成':'本轮练习结束'):'这里暂时没有内容';
  const bad=g.filter(i=>s.grades[i]===-1),good=g.filter(i=>s.grades[i]===1);
- p.textContent=g.length?'已掌握 '+good.length+'　再练 '+bad.length+'　未标记 '+(g.length-good.length-bad.length):finished?'这轮已练完。':s.set==='mark'?'点星标即可收藏。':s.set==='again'?'标为未掌握的题目和拼错的词会出现在这里。':'可切换主题或复习范围。';
+ p.textContent=g.length?'已掌握 '+good.length+'　再练 '+bad.length+'　未标记 '+(g.length-good.length-bad.length):finished?'这轮已练完。':s.set==='mark'?'点星标可同时收藏中文卡、对应词语和英文卡。':s.set==='again'?'标为未掌握的题目和拼错的词会出现在这里。':'可切换主题或复习范围。';
  el.append(h,p,box);el.setAttribute('role','status');
  function opt(label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=fn;box.append(b)}
  if(s.set==='all'&&finished)opt('重新从中文开始',()=>changeRound('cn',true));
  if(bad.length)opt('复习未掌握的内容',()=>{s.set='again';render(bad[0])});
  if(s.set==='unit'&&s.u<29)opt('下一组 · '+groups[s.u+1],()=>{s.u++;render(getGroup()[0])});
+ if(s.set==='mark'&&g.length&&finished&&s.mode!=='en'){
+  const nextMode=isWord()?'en':'word';
+  opt(nextMode==='word'?'练习收藏的词语':'背诵收藏的英文卡',()=>{s.mode=nextMode;render(getGroup()[0])});
+ }
  if(s.set!=='all')opt('回到本轮全部',()=>changeSet('all'));
  if(g.length)opt('从头再练一遍',()=>render(g[0]))
 }
@@ -1030,13 +1122,56 @@ function setGrade(v){
  if(!getGroup().includes(id)){goToNext(g,idx);return}
  mark();tabs(getGroup());save()
 }
+function updateJoint(refs,keep){
+ const prior=getGroup(),pos=prior.indexOf(id);
+ const plus=refs.filter(q=>keep.has(q)&&!savedQuestions.has(q));
+ const minus=refs.filter(q=>!keep.has(q)&&savedQuestions.has(q));
+ if(!plus.length&&!minus.length)return;
+ for(const q of plus)savedQuestions.add(q);
+ for(const q of minus)savedQuestions.delete(q);
+ syncFavorites();
+ const g=getGroup();
+ if(s.set==='mark'&&!g.includes(id)){
+  const next=prior.slice(pos+1).find(i=>savedItems.has(i))??g[Math.min(pos,g.length-1)];
+  render(next);
+ }else if(s.set==='mark'&&g.length!==prior.length){
+  render(id)
+ }else{
+  mark();tabs(g);save()
+ }
+ const changed=plus.length||minus.length;
+ const msg=plus.length&&minus.length?'已更新联合收藏':plus.length?
+  '已收藏 '+changed+' 组中英文卡 · '+linkedWordCount(plus)+' 个词':
+  '已取消 '+changed+' 组收藏';
+ linkedFeedback(saveOK?msg:msg+'（本次有效）')
+}
+function manageShared(refs){
+ const dlg=E('jointDialog'),out=E('jointQuestions');
+ out.replaceChildren();
+ E('jointTitle').textContent='“'+data[id][1]+'”关联 '+refs.length+' 道题';
+ for(const q of refs){
+  const row=document.createElement('label'),toggle=document.createElement('input'),title=document.createElement('span');
+  toggle.type='checkbox';toggle.value=String(q);toggle.checked=savedQuestions.has(q);
+  title.textContent=pad(q+1)+'. '+data[q][1];
+  row.append(toggle,title);out.append(row)
+ }
+ E('pickAll').onclick=()=>out.querySelectorAll('input').forEach(el=>el.checked=true);
+ E('pickNone').onclick=()=>out.querySelectorAll('input').forEach(el=>el.checked=false);
+ E('keepChoice').onclick=()=>{
+  const selected=new Set(Array.from(out.querySelectorAll('input:checked'),el=>Number(el.value)));
+  dlg.close();updateJoint(refs,selected)
+ };
+ dlg.showModal();
+}
+E('cancelJoint').onclick=()=>E('jointDialog').close();
+E('jointDialog').onclick=e=>{if(e.target===E('jointDialog'))E('jointDialog').close()};
 function favorite(){
  if(end)return;
- const i=getGroup().indexOf(id),m=s.marks.indexOf(id);
- if(m<0)s.marks.push(id);else s.marks.splice(m,1);
- if(s.set==='mark'&&m>=0){let next=getGroup();render(next[Math.min(i,next.length-1)]);return}
- mark();tabs(getGroup());save()
+ const refs=owners(id);
+ if(isSaved(id)&&refs.length>1){manageShared(refs);return}
+ updateJoint(refs,new Set(isSaved(id)?[]:refs))
 }
+
 E('prev').onclick=E('previous-action').onclick=E('spellprev').onclick=()=>move(-1);
 E('next').onclick=()=>isWord()?advanceSpelling():move(1);
 E('star-action').onclick=E('star').onclick=E('spellstar').onclick=favorite;
@@ -1225,7 +1360,7 @@ E('boxes').addEventListener('focusin',()=>boxes.forEach(b=>b.classList.remove('s
 function listings(){
  const txt=E('find').value.trim().toLowerCase(),out=E('list');out.replaceChildren();
  E('chapnav').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===menuChap)));
- const candidates=pool();
+ const candidates=s.set==='mark'?getGroup():pool();
  for(const [n,i] of candidates.entries()){
   const [ch,q,h,a,u]=data[i],m=meta[i];
   const row=(n+1)+' '+q+' '+a+' '+groups[u]+(isWord()?'':' '+extra[m.i].q+' '+extra[m.i].a);
@@ -1235,9 +1370,9 @@ function listings(){
   if(!end&&id===i)b.setAttribute('aria-current','true');
   const v=document.createElement('i'),t=document.createElement('span'),flag=document.createElement('small');
   v.textContent=pad(n+1);t.textContent=questionFor(i);
-  flag.textContent=(s.marks.includes(i)?'★ ':'')+(s.grades[i]===1?'已掌握':s.grades[i]===-1?'再练':u<9?'重点':'');
+  flag.textContent=(isSaved(i)?'★ ':'')+(s.grades[i]===1?'已掌握':s.grades[i]===-1?'再练':u<9?'重点':'');
   b.append(v,t,flag);
-  b.onclick=()=>{E('menu').close();E('filter').open=false;s.set='all';render(i)};out.append(b)
+  b.onclick=()=>{E('menu').close();E('filter').open=false;if(s.set!=='mark')s.set='all';render(i)};out.append(b)
  }
  if(!out.childElementCount)out.innerHTML='<p>没有匹配的内容。</p>';out.scrollTop=0
 }
@@ -1247,7 +1382,7 @@ E('catalog').onclick=()=>{menuChap=0;E('find').value='';listings();E('menu').sho
 E('close').onclick=()=>E('menu').close();E('menu').onclose=()=>document.body.style.overflow='';
 E('menu').onclick=e=>{if(e.target===E('menu'))E('menu').close()};
 document.addEventListener('keydown',e=>{
- if(E('menu').open||end||e.target.closest('select,input,summary')||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(E('menu').open||E('jointDialog').open||end||e.target.closest('select,input,summary')||e.ctrlKey||e.altKey||e.metaKey)return;
  if(isWord()){
   if(e.key==='Enter'&&!e.target.closest('button')){e.preventDefault();checkSpelling()}
   else if(!finalized&&/^[a-z]$/i.test(e.key)){e.preventDefault();putLetters(focusIndex,e.key)}
